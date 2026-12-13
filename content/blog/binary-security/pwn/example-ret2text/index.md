@@ -7,7 +7,7 @@ tags: ["栈溢出", "ret2text", "pwntools"]
 series: ["How2pwn"]
 ---
 
-> 这是示例文章，只用来预览排版和代码块效果。确认样式没问题后，直接删掉 `content/binary-security/pwn/example-ret2text/` 整个目录即可。
+> 这是示例文章，只用来预览排版和代码块效果。确认样式没问题后，直接删掉整个目录即可。
 
 ## 查保护
 
