@@ -1,15 +1,47 @@
 {{ define "main" }}
 {{- $hero := .Params.hero -}}
+{{- $hasArt := or $hero.image (ne $hero.sketch false) -}}
 <section class="hero">
-  <div class="container hero-inner">
-    {{- with $hero.kicker }}<p class="kicker">{{ . }}</p>{{ end }}
-    <h1 class="hero-title">{{ with $hero.title }}{{ . }}{{ else }}{{ site.Title }}{{ end }}</h1>
-    {{- with $hero.lead }}<p class="hero-lead">{{ . }}</p>{{ end }}
-    <div class="hero-meta">
-      <a class="hero-link" href="{{ site.Params.github }}" target="_blank" rel="noopener">GitHub<span class="arr">↗</span></a>
-      <a class="hero-link" href="{{ "/index.xml" | relURL }}">RSS<span class="arr">↗</span></a>
-      {{- with $hero.status }}<span class="hero-status"><i class="pulse"></i>{{ . }}</span>{{ end }}
+  <div class="container hero-inner{{ if $hasArt }} hero-inner--art{{ end }}">
+    <div class="hero-copy">
+      {{- with $hero.kicker }}<p class="kicker">{{ . }}</p>{{ end }}
+      <h1 class="hero-title">{{ with $hero.title }}{{ . }}{{ else }}{{ site.Title }}{{ end }}</h1>
+      {{- with $hero.lead }}<p class="hero-lead">{{ . }}</p>{{ end }}
+      <div class="hero-meta">
+        <a class="hero-link" href="{{ site.Params.github }}" target="_blank" rel="noopener">GitHub<span class="arr">↗</span></a>
+        <a class="hero-link" href="{{ "/index.xml" | relURL }}">RSS<span class="arr">↗</span></a>
+        {{- with $hero.status }}<span class="hero-status"><i class="pulse"></i>{{ . }}</span>{{ end }}
+      </div>
     </div>
+    {{- with $hero.image }}
+    <figure class="hero-art">
+      <img src="{{ . | relURL }}" alt="{{ $hero.imageAlt | default "" }}" fetchpriority="high">
+    </figure>
+    {{- else }}
+    {{- if ne $hero.sketch false }}
+    <figure class="hero-art hero-art--sketch" aria-hidden="true">
+      <svg viewBox="0 0 460 380" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M28 330 C140 322 330 324 432 314" stroke-width="1.2" opacity="0.28"/>
+        <path d="M300 322 C352 330 376 296 352 270 C342 259 326 261 322 270" stroke-width="3.4" opacity="0.8"/>
+        <path d="M170 322 C162 268 182 224 220 220 C262 216 290 254 296 322" stroke-width="3.6" opacity="0.85"/>
+        <path d="M222 216 L222 204" stroke-width="3" opacity="0.85"/>
+        <ellipse cx="220" cy="178" rx="48" ry="40" stroke-width="3.6" opacity="0.9"/>
+        <path d="M172 158 C164 136 166 116 172 108 C186 122 202 134 212 147" stroke-width="3.4" opacity="0.9"/>
+        <path d="M268 158 C276 136 274 116 268 108 C254 122 238 134 228 147" stroke-width="3.4" opacity="0.9"/>
+        <ellipse cx="202" cy="182" rx="8.5" ry="10" fill="currentColor" stroke="none"/>
+        <ellipse cx="238" cy="182" rx="8.5" ry="10" fill="currentColor" stroke="none"/>
+        <path d="M216 198 q4 5 8 0" stroke-width="2.4" opacity="0.75"/>
+        <path d="M170 186 L188 190" stroke-width="1.6" opacity="0.4"/>
+        <path d="M168 196 L188 197" stroke-width="1.6" opacity="0.4"/>
+        <path d="M272 186 L254 190" stroke-width="1.6" opacity="0.4"/>
+        <path d="M274 196 L254 197" stroke-width="1.6" opacity="0.4"/>
+        <circle cx="404" cy="120" r="3" fill="currentColor" stroke="none" opacity="0.25"/>
+        <circle cx="386" cy="96" r="1.8" fill="currentColor" stroke="none" opacity="0.2"/>
+        <circle cx="412" cy="78" r="1.4" fill="currentColor" stroke="none" opacity="0.16"/>
+      </svg>
+    </figure>
+    {{- end }}
+    {{- end }}
   </div>
 </section>
 

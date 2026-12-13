@@ -97,9 +97,44 @@ content/dev/pwntools/example-script/
 content/cloud-native/docker/example-escape/
 ```
 
-## 视觉与配置
+## 视觉：国风（罗小黑取向）
 
-- `assets/css/main.css` —— 全部样式，靠文件顶部的 CSS 变量控制配色（亮/暗各一套）
+颜色、字体、图标、光标四层都已改好，没有引入任何主题包。
+
+| 变量 | 亮色 | 暗色 | 用途 |
+| --- | --- | --- | --- |
+| `--paper` | `#f5f0e4` | `#0f1412` | 宣纸底 |
+| `--ink` | `#15120f` | `#eae6da` | 墨字 |
+| `--accent` | `#3e7c69` | `#79c3a4` | 青碧，链接与强调 |
+| `--seal` | `#b5643c` | `#c9774c` | 赭石，只给朱印 |
+
+**字体**：展示级标题（首页大标题、文章 h1）用宋体栈 `Noto Serif SC → Songti SC → STSong → SimSun`；
+正文保持黑体——中文长文用宋体会明显拖慢阅读速度，这条是有意为之，不是漏改。
+
+**图标**：导航 logo、favicon、404 猫、列表 hover 爪印、文末朱印「黑」。
+
+**光标**：默认是墨色猫爪，可点元素是青碧猫爪，正文段落恢复为文本光标（避免选字时看不清插入点）。
+SVG 内联在 CSS 里，双主题各一份，带白色描边所以深浅底都看得见。
+不想要就在 `main.css` 里把 `body` 的 `cursor: var(--cursor-paw);` 删掉，一条即可全站回退。
+
+## 首页手绘图
+
+现在用的是内置的线描猫占位图（纯 SVG，跟随深浅色）。换成你的手绘图只要两步：
+
+1. 把图放到 `static/images/hero.png`（建议 PNG 透明底，宽 900–1200px，控制在 200KB 以内）
+2. 打开 `content/_index.md`，取消这两行注释：
+
+```yaml
+  image: "/images/hero.png"
+  imageAlt: "手绘的黑猫坐在纸页上"
+```
+
+版式会自动切成「左文右图」，手机上变成「上文下图」且图居中，最大宽 400px。
+如果不想要任何插图，在 `content/_index.md` 里加 `sketch: false` 即可回到单栏。
+
+## 代码与样式落点
+
+- `assets/css/main.css` —— 全部样式，顶部 CSS 变量控制配色、字体、光标
 - `assets/css/chroma-*.css` —— 代码高亮，由 `hugo gen chromastyles` 生成，暗色那份已加 `html[data-theme="dark"]` 前缀
 - `assets/js/main.js` —— 主题切换、代码复制、目录高亮，无第三方依赖
 - `layouts/` —— 全部模板，没有外部主题，所以不存在上游改版导致构建失败的问题
