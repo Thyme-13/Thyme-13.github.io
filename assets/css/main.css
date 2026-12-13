@@ -265,6 +265,12 @@ html[data-theme="dark"] .icon-moon { display: none; }
     linear-gradient(to bottom, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0) 26%),
     linear-gradient(to top, rgba(0, 0, 0, 0.62) 0%, rgba(0, 0, 0, 0) 40%);
 }
+.cover--tone-light { color: var(--ink); }
+.cover--tone-light .cover-scrim {
+  background: linear-gradient(to bottom, rgba(245, 240, 228, 0.55) 0%, rgba(245, 240, 228, 0.18) 42%, rgba(245, 240, 228, 0.5) 100%);
+}
+.cover--tone-light .cover-entries a:hover { color: var(--accent); }
+
 .cover-top {
   position: absolute;
   top: 0;

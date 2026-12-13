@@ -3,7 +3,7 @@
 {{- $img := "" -}}
 {{- with $hero.image }}{{ $img = . }}{{ end -}}
 {{- if hasPrefix $img "/" }}{{ $img = strings.TrimPrefix "/" $img }}{{ end -}}
-<section class="cover{{ if $img }} cover--art{{ else }} cover--paper{{ end }}">
+<section class="cover{{ if $img }} cover--art{{ if eq $hero.tone "light" }} cover--tone-light{{ end }}{{ else }} cover--paper{{ end }}">
   {{- if $img }}
   <div class="cover-bg" style="background-image:url('{{ $img }}')"></div>
   <div class="cover-scrim"></div>
