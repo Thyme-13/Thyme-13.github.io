@@ -40,7 +40,8 @@ capitalizeListTitles = false
 
 [params]
   author = "Thyme"
-  description = "二进制安全 · 算法 · 开发 · 云原生。一个持续更新的技术档案。"
+  subtitle = "二进制安全笔记"
+  description = "二进制安全笔记。"
   github = "https://github.com/Thyme-13"
   email = ""
 

@@ -1,101 +1,41 @@
 {{ define "main" }}
 {{- $hero := .Params.hero -}}
-{{- $hasArt := or $hero.image (ne $hero.sketch false) -}}
-<section class="hero">
-  <div class="container hero-inner{{ if $hasArt }} hero-inner--art{{ end }}">
-    <div class="hero-copy">
-      {{- with $hero.kicker }}<p class="kicker">{{ . }}</p>{{ end }}
-      <h1 class="hero-title">{{ with $hero.title }}{{ . }}{{ else }}{{ site.Title }}{{ end }}</h1>
-      {{- with $hero.lead }}<p class="hero-lead">{{ . }}</p>{{ end }}
-      <div class="hero-meta">
-        <a class="hero-link" href="{{ site.Params.github }}" target="_blank" rel="noopener">GitHub<span class="arr">↗</span></a>
-        <a class="hero-link" href="{{ "/index.xml" | relURL }}">RSS<span class="arr">↗</span></a>
-        {{- with $hero.status }}<span class="hero-status"><i class="pulse"></i>{{ . }}</span>{{ end }}
-      </div>
-    </div>
-    {{- with $hero.image }}
-    <figure class="hero-art">
-      <img src="{{ . | relURL }}" alt="{{ $hero.imageAlt | default "" }}" fetchpriority="high">
-    </figure>
-    {{- else }}
-    {{- if ne $hero.sketch false }}
-    <figure class="hero-art hero-art--sketch" aria-hidden="true">
-      <svg viewBox="0 0 460 380" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M28 330 C140 322 330 324 432 314" stroke-width="1.2" opacity="0.28"/>
-        <path d="M300 322 C352 330 376 296 352 270 C342 259 326 261 322 270" stroke-width="3.4" opacity="0.8"/>
-        <path d="M170 322 C162 268 182 224 220 220 C262 216 290 254 296 322" stroke-width="3.6" opacity="0.85"/>
-        <path d="M222 216 L222 204" stroke-width="3" opacity="0.85"/>
-        <ellipse cx="220" cy="178" rx="48" ry="40" stroke-width="3.6" opacity="0.9"/>
-        <path d="M172 158 C164 136 166 116 172 108 C186 122 202 134 212 147" stroke-width="3.4" opacity="0.9"/>
-        <path d="M268 158 C276 136 274 116 268 108 C254 122 238 134 228 147" stroke-width="3.4" opacity="0.9"/>
-        <ellipse cx="202" cy="182" rx="8.5" ry="10" fill="currentColor" stroke="none"/>
-        <ellipse cx="238" cy="182" rx="8.5" ry="10" fill="currentColor" stroke="none"/>
-        <path d="M216 198 q4 5 8 0" stroke-width="2.4" opacity="0.75"/>
-        <path d="M170 186 L188 190" stroke-width="1.6" opacity="0.4"/>
-        <path d="M168 196 L188 197" stroke-width="1.6" opacity="0.4"/>
-        <path d="M272 186 L254 190" stroke-width="1.6" opacity="0.4"/>
-        <path d="M274 196 L254 197" stroke-width="1.6" opacity="0.4"/>
-        <circle cx="404" cy="120" r="3" fill="currentColor" stroke="none" opacity="0.25"/>
-        <circle cx="386" cy="96" r="1.8" fill="currentColor" stroke="none" opacity="0.2"/>
-        <circle cx="412" cy="78" r="1.4" fill="currentColor" stroke="none" opacity="0.16"/>
-      </svg>
-    </figure>
+{{- $img := "" -}}
+{{- with $hero.image }}{{ $img = . }}{{ end -}}
+{{- if hasPrefix $img "/" }}{{ $img = strings.TrimPrefix "/" $img }}{{ end -}}
+<section class="cover{{ if $img }} cover--art{{ else }} cover--paper{{ end }}">
+  {{- if $img }}
+  <div class="cover-bg" style="background-image:url('{{ $img }}')"></div>
+  <div class="cover-scrim"></div>
+  {{- else }}
+  <figure class="cover-cat" aria-hidden="true">
+    <svg viewBox="0 0 460 380" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M28 330 C140 322 330 324 432 314" stroke-width="1.2" opacity="0.28"/>
+      <path d="M300 322 C352 330 376 296 352 270 C342 259 326 261 322 270" stroke-width="3.4" opacity="0.8"/>
+      <path d="M170 322 C162 268 182 224 220 220 C262 216 290 254 296 322" stroke-width="3.6" opacity="0.85"/>
+      <path d="M222 216 L222 204" stroke-width="3" opacity="0.85"/>
+      <ellipse cx="220" cy="178" rx="48" ry="40" stroke-width="3.6" opacity="0.9"/>
+      <path d="M172 158 C164 136 166 116 172 108 C186 122 202 134 212 147" stroke-width="3.4" opacity="0.9"/>
+      <path d="M268 158 C276 136 274 116 268 108 C254 122 238 134 228 147" stroke-width="3.4" opacity="0.9"/>
+      <ellipse cx="202" cy="182" rx="8.5" ry="10" fill="currentColor" stroke="none"/>
+      <ellipse cx="238" cy="182" rx="8.5" ry="10" fill="currentColor" stroke="none"/>
+      <path d="M216 198 q4 5 8 0" stroke-width="2.4" opacity="0.75"/>
+      <path d="M170 186 L188 190" stroke-width="1.6" opacity="0.4"/>
+      <path d="M168 196 L188 197" stroke-width="1.6" opacity="0.4"/>
+      <path d="M272 186 L254 190" stroke-width="1.6" opacity="0.4"/>
+      <path d="M274 196 L254 197" stroke-width="1.6" opacity="0.4"/>
+    </svg>
+  </figure>
+  {{- end }}
+  <div class="cover-inner">
+    <h1 class="sr-only">{{ site.Title }}</h1>
+    {{- with $hero.hello }}<p class="cover-hello">{{ . }}</p>{{ end }}
+    {{- with $hero.helloEn }}<p class="cover-hello-en">{{ . }}</p>{{ end }}
+  </div>
+  <nav class="cover-entries" aria-label="主导航">
+    {{- range site.Sections }}
+    <a href="{{ .RelPermalink }}">{{ .Title }}</a>
     {{- end }}
-    {{- end }}
-  </div>
-</section>
-
-{{- $lines := where site.Sections "Params.line" true -}}
-<section class="block">
-  <div class="container">
-    <div class="block-head">
-      <h2>四条技术线</h2>
-      <p>主线在二进制，其余三条并行推进。</p>
-    </div>
-    <div class="lines-grid">
-      {{- range $i, $s := $lines }}
-      <a class="line-card" href="{{ $s.RelPermalink }}">
-        <span class="line-idx">{{ printf "%02d" (add $i 1) }}</span>
-        <h3>{{ $s.Title }}</h3>
-        <p class="line-desc">{{ $s.Params.description }}</p>
-        <div class="chips">
-          {{- range $s.Sections }}<span class="chip">{{ .Title }}</span>{{ end }}
-        </div>
-        <span class="line-enter">进入技术线<span class="arr">→</span></span>
-      </a>
-      {{- end }}
-    </div>
-  </div>
-</section>
-
-{{- $sections := slice -}}
-{{- range $lines }}{{ $sections = $sections | append .Section }}{{ end -}}
-{{- $posts := where site.RegularPages "Section" "in" $sections -}}
-{{- with $posts }}
-<section class="block">
-  <div class="container">
-    <div class="block-head block-head--row">
-      <h2>最近更新</h2>
-      <a class="more" href="{{ "/archives/" | relURL }}">全部文章<span class="arr">→</span></a>
-    </div>
-    <ul class="post-list">
-      {{- range first 8 . }}
-        {{ partial "post-row.html" . }}
-      {{- end }}
-    </ul>
-  </div>
-</section>
-{{- end }}
-
-<section class="block block--tight">
-  <div class="container">
-    <div class="note-card">
-      <div>
-        <p class="kicker">About</p>
-        <p class="note-text">这里写下的都是自己动手做过的东西：思路、卡点、最终能跑起来的脚本。</p>
-      </div>
-      <a class="btn" href="{{ "/about/" | relURL }}">关于我<span class="arr">→</span></a>
-    </div>
-  </div>
+  </nav>
 </section>
 {{ end }}

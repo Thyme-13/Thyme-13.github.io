@@ -1,7 +1,5 @@
 {{ define "main" }}
-{{- $sections := slice -}}
-{{- range where site.Sections "Params.line" true }}{{ $sections = $sections | append .Section }}{{ end -}}
-{{- $posts := where site.RegularPages "Section" "in" $sections -}}
+{{- $posts := where site.RegularPages "Section" "blog" -}}
 
 <section class="page-head">
   <div class="container">
