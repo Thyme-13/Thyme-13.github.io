@@ -39,7 +39,7 @@ content/
 封面式单屏，文字靠左，右侧整块留给手绘图。
 
 ```
-[标识 + 副标]                      [RSS][GitHub][主题]
+[标识 + 副标]                              [GitHub][主题]
 
   欢迎来访。
   WELCOME TO THYME
@@ -123,7 +123,17 @@ content/blog/cloud-native/docker/example-escape/
 | `--accent` | `#3e7c69` | `#79c3a4` |
 | `--seal` | `#b5643c` | `#c9774c` |
 
-展示级标题用宋体栈 `Noto Serif SC → Songti SC → STSong → SimSun`，正文保持黑体。
+三套字体各管一段：
+
+| 用途 | 字体栈 |
+| --- | --- |
+| 展示级标题 | `LXGW WenKai → Noto Serif SC → Songti SC → STSong → SimSun` |
+| 英文标签 / 副标 / 导航 | `Inter → Segoe UI → system-ui`（Inter 已自托管在 `static/fonts/`，两个字重共 48KB） |
+| 代码 / 日期 / 标签 | 系统等宽，只留给代码和元信息 |
+
+正文保持黑体。中文长文用宋体会明显拖慢阅读，这条不让步。
+
+想把标题换成霞鹜文楷（更贴手绘气质）：把字体文件放进 `static/fonts/`，在 `main.css` 顶部加一条 `@font-face`，`--font-display` 里已经把 `LXGW WenKai` 排在第一位，装上就生效。注意中文 webfont 体积大（完整版 5MB+，子集也要 300KB 起），国内首屏要权衡。
 
 图标：猫耳 logo、favicon、404 的猫、列表 hover 爪印、文末朱印。
 光标：默认墨色猫爪，可点元素青碧猫爪，正文段落为文本光标。不想要就删掉 `body` 的 `cursor: var(--cursor-paw)`。

@@ -29,3 +29,4 @@ Thyme，**【学校 / 专业 待填】**，二进制安全方向。2026 年 10 �
 
 - GitHub：<https://github.com/Thyme-13>
 - Email：**【待填】**
+- RSS：</index.xml>
