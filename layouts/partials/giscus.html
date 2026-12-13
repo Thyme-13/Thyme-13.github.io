@@ -1,0 +1,31 @@
+{{- $g := site.Params.giscus -}}
+<section class="comments" id="comments">
+  <div class="comments-head">
+    <p class="kicker">Comments</p>
+    {{- if $g.repoID }}<p class="comments-note">登录 GitHub 后即可评论。</p>{{ end }}
+  </div>
+  {{- if and $g $g.repoID }}
+  <div class="giscus-wrap">
+    <script src="https://giscus.app/client.js"
+      data-repo="{{ $g.repo }}"
+      data-repo-id="{{ $g.repoID }}"
+      data-category="{{ $g.category }}"
+      data-category-id="{{ $g.categoryID }}"
+      data-mapping="{{ $g.mapping | default "pathname" }}"
+      data-strict="0"
+      data-reactions-enabled="1"
+      data-emit-metadata="0"
+      data-input-position="top"
+      data-theme="preferred_color_scheme"
+      data-lang="{{ $g.lang | default "zh-CN" }}"
+      data-loading="{{ $g.lazy | default true }}"
+      crossorigin="anonymous"
+      async>
+    </script>
+  </div>
+  {{- else }}
+  <div class="comments-placeholder">
+    <p>评论区未启用。在 <code>hugo.toml</code> 的 <code>[params.giscus]</code> 中填入 <code>repoID</code> 与 <code>categoryID</code>，这里的占位会自动换成 Giscus。</p>
+  </div>
+  {{- end }}
+</section>

@@ -1,0 +1,16 @@
+<footer class="site-foot">
+  <div class="container foot-inner">
+    <div class="foot-left">
+      <p class="foot-name">{{ site.Params.author | default site.Title }}</p>
+      <p class="foot-desc">{{ site.Params.description }}</p>
+    </div>
+    <div class="foot-right">
+      <div class="foot-links">
+        <a href="{{ site.Params.github }}" target="_blank" rel="noopener">GitHub</a>
+        <a href="{{ "/archives/" | relURL }}">归档</a>
+        <a href="{{ "/index.xml" | relURL }}">RSS</a>
+      </div>
+      <p class="foot-copy">© {{ now.Year }} {{ site.Params.author | default site.Title }} · Built with Hugo</p>
+    </div>
+  </div>
+</footer>

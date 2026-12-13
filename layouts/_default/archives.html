@@ -1,0 +1,36 @@
+{{ define "main" }}
+{{- $sections := slice -}}
+{{- range where site.Sections "Params.line" true }}{{ $sections = $sections | append .Section }}{{ end -}}
+{{- $posts := where site.RegularPages "Section" "in" $sections -}}
+
+<section class="page-head">
+  <div class="container">
+    <p class="kicker">Archive</p>
+    <h1>归档</h1>
+    <p class="page-desc">全部 {{ len $posts }} 篇，按时间倒序。</p>
+  </div>
+</section>
+
+<section class="block block--tight">
+  <div class="container">
+    {{- range $posts.GroupByDate "2006" }}
+    {{- if gt (len .Pages) 0 }}
+    <div class="archive-year">
+      <h2 class="archive-y">{{ .Key }}<span>{{ len .Pages }}</span></h2>
+      <ul class="archive-list">
+        {{- range .Pages }}
+        <li>
+          <a href="{{ .RelPermalink }}">
+            <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "01-02" }}</time>
+            <span class="archive-title">{{ .Title }}</span>
+            <em class="archive-line">{{ .CurrentSection.Title }}</em>
+          </a>
+        </li>
+        {{- end }}
+      </ul>
+    </div>
+    {{- end }}
+    {{- end }}
+  </div>
+</section>
+{{ end }}

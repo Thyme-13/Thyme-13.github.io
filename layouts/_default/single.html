@@ -1,0 +1,57 @@
+{{ define "main" }}
+<article class="post">
+  <div class="container">
+    <div class="crumb">
+      {{- range .Ancestors.Reverse }}
+        {{- if not .IsHome }}<a href="{{ .RelPermalink }}">{{ .Title }}</a><span class="sep">/</span>{{ end }}
+      {{- end }}
+      <span class="crumb-cur">{{ .Title }}</span>
+    </div>
+
+    <header class="post-head">
+      <h1>{{ .Title }}</h1>
+      {{- with .Params.description }}<p class="post-lead">{{ . }}</p>{{ end }}
+      <div class="post-meta">
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006 年 01 月 02 日" }}</time>
+        <span class="dot"></span>
+        <span>{{ .ReadingTime }} 分钟</span>
+        {{- with .Params.series }}<span class="dot"></span><span class="post-series">系列 · {{ delimit . " / " }}</span>{{ end }}
+        {{- if .Params.draft }}<span class="dot"></span><span class="post-draft">草稿</span>{{ end }}
+      </div>
+      {{- with .GetTerms "tags" }}
+      <div class="chips">
+        {{- range . }}<a class="chip" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}
+      </div>
+      {{- end }}
+    </header>
+
+    <div class="post-body">
+      <div class="prose">
+        {{ .Content }}
+      </div>
+      <aside class="post-aside">
+        {{- partial "toc.html" . }}
+      </aside>
+    </div>
+
+    {{- if or .PrevInSection .NextInSection }}
+    <nav class="post-pager" aria-label="上一篇与下一篇">
+      {{- with .PrevInSection }}
+      <a class="pager-link pager-prev" href="{{ .RelPermalink }}">
+        <span class="pager-label">← 上一篇</span>
+        <span class="pager-title">{{ .Title }}</span>
+      </a>
+      {{- end }}
+      {{- with .NextInSection }}
+      <a class="pager-link pager-next" href="{{ .RelPermalink }}">
+        <span class="pager-label">下一篇 →</span>
+        <span class="pager-title">{{ .Title }}</span>
+      </a>
+      {{- end }}
+    </nav>
+    {{- end }}
+
+    {{- partial "giscus.html" . }}
+  </div>
+</article>
+{{ end }}

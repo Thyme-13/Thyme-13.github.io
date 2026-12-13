@@ -1,0 +1,54 @@
+baseURL = "https://thyme-13.github.io/"
+relativeURLs = true
+languageCode = "zh-cn"
+defaultContentLanguage = "zh-cn"
+title = "Thyme"
+enableRobotsTXT = true
+hasCJKLanguage = true
+summaryLength = 120
+timeZone = "Asia/Shanghai"
+capitalizeListTitles = false
+
+[languages]
+  [languages.zh-cn]
+    languageName = "简体中文"
+    weight = 1
+
+[pagination]
+  pagerSize = 12
+
+[taxonomies]
+  tag = "tags"
+  category = "categories"
+  series = "series"
+
+[outputs]
+  home = ["HTML", "RSS"]
+  section = ["HTML", "RSS"]
+
+[markup]
+  [markup.goldmark.renderer]
+    unsafe = true
+  [markup.highlight]
+    noClasses = false
+    lineNos = false
+    codeFences = true
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 3
+    ordered = false
+
+[params]
+  author = "Thyme"
+  description = "二进制安全 · 算法 · 开发 · 云原生。一个持续更新的技术档案。"
+  github = "https://github.com/Thyme-13"
+  email = ""
+
+  [params.giscus]
+    repo = "Thyme-13/Thyme-13.github.io"
+    repoID = ""
+    category = "Announcements"
+    categoryID = ""
+    mapping = "pathname"
+    lang = "zh-CN"
+    lazy = true

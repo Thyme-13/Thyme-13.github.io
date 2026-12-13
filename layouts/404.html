@@ -1,0 +1,13 @@
+{{ define "main" }}
+<section class="page-head page-head--404">
+  <div class="container">
+    <p class="kicker">404</p>
+    <h1>这一页不存在</h1>
+    <p class="page-desc">链接可能已经改过，或者它从未被写过。</p>
+    <div class="hero-meta">
+      <a class="hero-link" href="{{ "/" | relURL }}">回到首页<span class="arr">→</span></a>
+      <a class="hero-link" href="{{ "/archives/" | relURL }}">看归档<span class="arr">→</span></a>
+    </div>
+  </div>
+</section>
+{{ end }}

@@ -1,0 +1,66 @@
+{{ define "main" }}
+{{- $all := .RegularPagesRecursive -}}
+<section class="page-head">
+  <div class="container">
+    <p class="kicker">{{ with .Params.kicker }}{{ . }}{{ else }}{{ .Parent.Title }}{{ end }}</p>
+    <h1>{{ .Title }}</h1>
+    {{- with .Params.description }}<p class="page-desc">{{ . }}</p>{{ end }}
+    {{- with .Content }}<div class="prose page-prose">{{ . }}</div>{{ end }}
+  </div>
+</section>
+
+{{- if .Sections }}
+<section class="block block--tight">
+  <div class="container">
+    <div class="sub-grid">
+      {{- range .Sections }}
+      <a class="sub-card" href="{{ .RelPermalink }}">
+        <h3>{{ .Title }}</h3>
+        {{- with .Params.description }}<p>{{ . }}</p>{{ end }}
+        <span class="sub-count">{{ .RegularPagesRecursive.Len }} 篇</span>
+      </a>
+      {{- end }}
+    </div>
+  </div>
+</section>
+
+{{- if gt (len $all) 0 }}
+<section class="block block--tight">
+  <div class="container">
+    <div class="block-head">
+      <h2>本线最新</h2>
+      <p>共 {{ len $all }} 篇</p>
+    </div>
+    <ul class="post-list">
+      {{- range first 6 $all }}
+        {{ partial "post-row.html" . }}
+      {{- end }}
+    </ul>
+  </div>
+</section>
+{{- end }}
+
+{{- else if gt (len $all) 0 }}
+<section class="block block--tight">
+  <div class="container">
+    {{- $paginator := .Paginate $all }}
+    <ul class="post-list">
+      {{- range $paginator.Pages }}
+        {{ partial "post-row.html" . }}
+      {{- end }}
+    </ul>
+    {{- partial "pager.html" $paginator }}
+  </div>
+</section>
+{{- else }}
+<section class="block">
+  <div class="container">
+    <div class="empty">
+      <p class="kicker">Empty</p>
+      <p>这条线还没有文章。新建一篇：</p>
+      <code>hugo new {{ with .File }}{{ .Dir }}{{ end }}文章名/index.md</code>
+    </div>
+  </div>
+</section>
+{{- end }}
+{{ end }}

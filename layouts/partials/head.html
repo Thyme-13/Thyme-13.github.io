@@ -1,0 +1,46 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+
+{{- $pageTitle := .Title -}}
+{{- if .IsHome }}{{ $pageTitle = printf "%s · %s" site.Title site.Params.description }}{{ else }}{{ $pageTitle = printf "%s · %s" .Title site.Title }}{{ end }}
+<title>{{ $pageTitle }}</title>
+
+{{- $desc := site.Params.description -}}
+{{- with .Params.description }}{{ $desc = . }}{{ end -}}
+{{- if .IsHome }}{{ $desc = site.Params.description }}{{ end }}
+<meta name="description" content="{{ $desc }}">
+<link rel="canonical" href="{{ .Permalink }}">
+
+<meta property="og:site_name" content="{{ site.Title }}">
+<meta property="og:title" content="{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }}{{ end }}">
+<meta property="og:description" content="{{ $desc }}">
+<meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta name="twitter:card" content="summary">
+
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem("theme");
+      var theme = saved || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.dataset.theme = theme;
+    } catch (e) {
+      document.documentElement.dataset.theme = "light";
+    }
+  })();
+</script>
+
+{{- $css := slice -}}
+{{- with resources.Get "css/main.css" }}{{ $css = $css | append . }}{{ end -}}
+{{- with resources.Get "css/chroma-light.css" }}{{ $css = $css | append . }}{{ end -}}
+{{- with resources.Get "css/chroma-dark.css" }}{{ $css = $css | append . }}{{ end -}}
+{{- with $css }}
+{{- $bundle := . | resources.Concat "css/bundle.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $bundle.RelPermalink }}">
+{{- end }}
+
+{{- with .OutputFormats.Get "rss" }}
+<link rel="alternate" type="application/rss+xml" href="{{ .RelPermalink }}" title="{{ site.Title }}">
+{{- end }}
+<link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">

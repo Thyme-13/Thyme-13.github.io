@@ -1,0 +1,15 @@
+{{- $section := .CurrentSection -}}
+<li class="post-row">
+  <a href="{{ .RelPermalink }}">
+    <time class="post-row-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "01.02" }}<span>{{ .Date.Format "2006" }}</span></time>
+    <div class="post-row-main">
+      <h3>{{ .Title }}</h3>
+      {{- with .Params.description }}<p>{{ . }}</p>{{ end }}
+      <div class="post-row-meta">
+        <span class="post-row-line">{{ with $section.Params.kicker }}{{ . }}{{ else }}{{ $section.Title }}{{ end }}</span>
+        {{- with .GetTerms "tags" }}{{ range first 3 . }}<span class="tag">{{ .LinkTitle }}</span>{{ end }}{{ end }}
+      </div>
+    </div>
+    <span class="post-row-arr">→</span>
+  </a>
+</li>

@@ -1,0 +1,19 @@
+{{ define "main" }}
+<section class="page-head">
+  <div class="container">
+    <p class="kicker">{{ .Data.Plural }}</p>
+    <h1>{{ .Title }}</h1>
+    <p class="page-desc">共 {{ len .Pages }} 篇。</p>
+  </div>
+</section>
+
+<section class="block block--tight">
+  <div class="container">
+    <ul class="post-list">
+      {{- range .Pages }}
+        {{ partial "post-row.html" . }}
+      {{- end }}
+    </ul>
+  </div>
+</section>
+{{ end }}

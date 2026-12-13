@@ -1,0 +1,9 @@
+{{- $toc := .TableOfContents -}}
+{{- if and $toc (ne $toc "<nav id=\"TableOfContents\"></nav>") }}
+<nav class="toc" aria-label="目录">
+  <p class="toc-title">本页目录</p>
+  <div class="toc-body">
+    {{ $toc }}
+  </div>
+</nav>
+{{- end }}

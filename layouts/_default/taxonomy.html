@@ -1,0 +1,26 @@
+{{ define "main" }}
+{{- $label := .Title -}}
+{{- if eq .Data.Plural "tags" }}{{ $label = "标签" }}
+{{- else if eq .Data.Plural "categories" }}{{ $label = "分类" }}
+{{- else if eq .Data.Plural "series" }}{{ $label = "系列" }}{{ end }}
+<section class="page-head">
+  <div class="container">
+    <p class="kicker">Index</p>
+    <h1>{{ $label }}</h1>
+    <p class="page-desc">按主题检索全部内容。</p>
+  </div>
+</section>
+
+<section class="block block--tight">
+  <div class="container">
+    <div class="term-cloud">
+      {{- range .Pages }}
+      <a class="term" href="{{ .RelPermalink }}">
+        <span class="term-name">{{ .LinkTitle }}</span>
+        <span class="term-count">{{ len .Pages }}</span>
+      </a>
+      {{- end }}
+    </div>
+  </div>
+</section>
+{{ end }}
