@@ -51,7 +51,7 @@
         <div class="rs-skills">
           {{- range . }}
           <div class="rs-skill-row">
-            <span class="rs-skill-title">{{ .title }}</span>
+            {{- with .title }}<span class="rs-skill-title">{{ . }}</span>{{ end -}}
             <ul class="chips">
               {{- range .tags }}<li class="chip">{{ . }}</li>{{ end -}}
             </ul>

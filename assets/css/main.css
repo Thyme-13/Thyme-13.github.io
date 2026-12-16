@@ -1339,23 +1339,23 @@ a.chip:hover {
 .rs-name {
   margin: 2px 0 0;
   font-family: var(--font-ui);
-  font-size: clamp(23px, 3.2vw, 32px);
+  font-size: clamp(20px, 2.6vw, 26px);
   font-weight: 600;
   letter-spacing: 0.02em;
   line-height: 1.2;
 }
 .rs-alias {
-  margin: 5px 0 0;
+  margin: 4px 0 0;
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 10.5px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--ink-faint);
 }
 .rs-bio {
-  margin: 14px 0 0;
+  margin: 12px 0 0;
   max-width: 60ch;
-  font-size: 14px;
+  font-size: 13px;
   line-height: 1.75;
   color: var(--ink-soft);
 }
@@ -1367,14 +1367,14 @@ a.chip:hover {
   display: flex;
   align-items: baseline;
   gap: 12px;
-  margin: 0 0 18px;
-  font-size: 16px;
+  margin: 0 0 14px;
+  font-size: 14px;
   font-weight: 600;
   letter-spacing: 0.01em;
 }
 .rs-sec-period {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 400;
   color: var(--ink-faint);
 }
@@ -1411,27 +1411,27 @@ a.chip:hover {
   align-items: baseline;
   gap: 8px 14px;
 }
-.rs-title { font-size: 14.5px; font-weight: 550; color: var(--ink); line-height: 1.5; }
+.rs-title { font-size: 13px; font-weight: 550; color: var(--ink); line-height: 1.5; }
 .rs-period {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 10px;
   color: var(--ink-faint);
   white-space: nowrap;
 }
 .rs-desc {
-  margin: 6px 0 0;
-  font-size: 13px;
+  margin: 5px 0 0;
+  font-size: 12px;
   line-height: 1.7;
   color: var(--ink-soft);
 }
 .rs-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; padding: 0; list-style: none; }
 .rs-tag {
-  padding: 2px 9px;
+  padding: 2px 8px;
   border: 1px solid var(--line);
   border-radius: 999px;
   background: var(--accent-soft);
   font-family: var(--font-ui);
-  font-size: 11px;
+  font-size: 10px;
   line-height: 1.6;
   color: var(--accent);
 }
@@ -1444,18 +1444,19 @@ a.chip:hover {
 .rs-children > .rs-node { margin-bottom: 10px; }
 .rs-children > .rs-node > .rs-row { padding: 10px 14px; }
 .rs-children > .rs-node > .rs-row::before { top: 20px; left: -22px; width: 22px; background: var(--line); }
-.rs-children .rs-title { font-size: 13.5px; }
+.rs-children .rs-title { font-size: 12.5px; }
 
 .rs-skills { display: grid; gap: 16px; }
 .rs-skill-row { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px 18px; }
 .rs-skill-title {
   flex: 0 0 56px;
-  padding-top: 5px;
-  font-size: 13px;
+  padding-top: 4px;
+  font-size: 12px;
   font-weight: 550;
   color: var(--ink);
 }
 .rs-skill-row .chips { margin: 0; padding: 0; list-style: none; }
+.rs-skill-row .chip { font-size: 10.5px; padding: 2px 8px; }
 
 @media (max-width: 560px) {
   .rs-board { padding: 22px 18px; }

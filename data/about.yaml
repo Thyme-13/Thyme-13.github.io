@@ -25,43 +25,45 @@ timeline:
         period: "2023 — 2026"
         desc: ""
         tags: []
+        children:
+          - title: "第六届 AIIC 全国金奖"
+            period: "2023.9"
+            desc: ""
+            tags: ["金奖"]
+          - title: "CSP2024 入门 · 三等奖"
+            period: "2024"
+            desc: "100/400，高二。"
+            tags: []
+          - title: "CSP2024 提高 · 三等奖"
+            period: "2024"
+            desc: "100/400，高二。"
+            tags: []
+          - title: "CSP2025 入门 · 三等奖"
+            period: "2025"
+            desc: "150/400，高三。"
+            tags: []
+          - title: "NOIP2025"
+            period: "2025.12"
+            desc: "70 分，未获奖。"
+            tags: []
       - title: "成都信息工程大学"
         period: "2026 — 至今"
         desc: "在读。"
         tags: []
-
-  - title: "竞赛与获奖"
-    period: ""
-    items:
-      - title: "第六届 AIIC 全国金奖"
-        period: "2023.9"
-        desc: ""
-        tags: ["金奖"]
-      - title: "CSP2025 入门 · 三等奖"
-        period: "2025"
-        desc: "150/400，选手排名 23908/39205，四川省邛崃市第一中学校，高三。"
-        tags: []
-      - title: "CSP2024 入门 · 三等奖"
-        period: "2024"
-        desc: "100/400，选手排名 21930/40430，个人报名-成都，高二。"
-        tags: []
-      - title: "CSP2024 提高 · 三等奖"
-        period: "2024"
-        desc: "100/400，选手排名 11554/27521，个人报名-成都，高二。"
-        tags: []
-      - title: "NOIP2025"
-        period: "2025.12"
-        desc: "70 分，未获奖。"
-        tags: []
-      - title: "2026 极客大挑战 · 校内新生赛道二等奖"
-        period: "2026.11"
-        desc: ""
-        tags: []
+        children:
+          - title: "2026 极客大挑战 · 校内新生赛道二等奖"
+            period: "2026.11"
+            desc: ""
+            tags: []
+          - title: "蓝桥杯 C/C++ 本科组校赛三等奖"
+            period: "2026.12"
+            desc: ""
+            tags: []
 
   - title: "项目经历"
     period: ""
     items: []
 
 skills:
-  - title: "技术栈"
+  - title: ""
     tags: ["C++", "Python", "Pwn"]
