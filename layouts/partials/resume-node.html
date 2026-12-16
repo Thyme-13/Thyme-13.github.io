@@ -1,0 +1,23 @@
+{{- $node := . -}}
+<li class="rs-node">
+  <div class="rs-row">
+    <span class="rs-mark" aria-hidden="true"></span>
+    <div class="rs-body">
+      <div class="rs-head">
+        <span class="rs-title">{{ $node.title }}</span>
+        {{- with $node.period }}<span class="rs-period">{{ . }}</span>{{ end -}}
+      </div>
+      {{- with $node.desc }}<p class="rs-desc">{{ . }}</p>{{ end -}}
+      {{- with $node.tags }}
+      <ul class="rs-tags">
+        {{- range . }}<li class="rs-tag">{{ . }}</li>{{ end -}}
+      </ul>
+      {{- end -}}
+    </div>
+  </div>
+  {{- with $node.children }}
+  <ul class="rs-children">
+    {{- range . }}{{ partial "resume-node.html" . }}{{ end -}}
+  </ul>
+  {{- end -}}
+</li>

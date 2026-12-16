@@ -1,0 +1,67 @@
+# 关于我 · 简历数据
+# 改这里即可更新页面，模板会自动渲染。period 写在节点上会显示在标题右侧。
+
+profile:
+  name: "Thyme"
+  alias: ""
+  bio: ""
+  avatar: "/images/head.jpg"
+  links:
+    - label: "GitHub"
+      url: "https://github.com/Thyme-13"
+      icon: github
+    - label: "邮箱"
+      url: "mailto:1991465842@qq.com"
+      icon: mail
+    - label: "CSDN"
+      url: "https://blog.csdn.net/2604_97716375"
+      icon: ""
+
+timeline:
+  - title: "教育经历"
+    period: ""
+    items:
+      - title: "四川省邛崃一中"
+        period: "2023 — 2026"
+        desc: ""
+        tags: []
+      - title: "成都信息工程大学"
+        period: "2026 — 至今"
+        desc: "在读。"
+        tags: []
+
+  - title: "竞赛与获奖"
+    period: ""
+    items:
+      - title: "第六届 AIIC 全国金奖"
+        period: "2023.9"
+        desc: ""
+        tags: ["金奖"]
+      - title: "CSP2025 入门 · 三等奖"
+        period: "2025"
+        desc: "150/400，选手排名 23908/39205，四川省邛崃市第一中学校，高三。"
+        tags: []
+      - title: "CSP2024 入门 · 三等奖"
+        period: "2024"
+        desc: "100/400，选手排名 21930/40430，个人报名-成都，高二。"
+        tags: []
+      - title: "CSP2024 提高 · 三等奖"
+        period: "2024"
+        desc: "100/400，选手排名 11554/27521，个人报名-成都，高二。"
+        tags: []
+      - title: "NOIP2025"
+        period: "2025.12"
+        desc: "70 分，未获奖。"
+        tags: []
+      - title: "2026 极客大挑战 · 校内新生赛道二等奖"
+        period: "2026.11"
+        desc: ""
+        tags: []
+
+  - title: "项目经历"
+    period: ""
+    items: []
+
+skills:
+  - title: "技术栈"
+    tags: ["C++", "Python", "Pwn"]
