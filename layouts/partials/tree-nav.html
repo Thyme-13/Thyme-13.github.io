@@ -1,0 +1,14 @@
+{{- $current := . -}}
+{{- $rel := strings.TrimPrefix "/" .RelPermalink -}}
+{{- $rootName := index (strings.Split $rel "/") 0 -}}
+{{- $root := site.GetPage "section" $rootName -}}
+{{- with $root -}}
+<aside class="tree-nav" aria-label="栏目树">
+  <p class="tree-nav-title">{{ .Title }}</p>
+  <ul class="tree-root">
+    {{- range .Pages -}}
+    {{- partial "tree-branch.html" (dict "node" . "current" $current "root" $root) -}}
+    {{- end -}}
+  </ul>
+</aside>
+{{- end -}}

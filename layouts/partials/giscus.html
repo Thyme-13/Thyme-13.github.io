@@ -2,7 +2,6 @@
 <section class="comments" id="comments">
   <div class="comments-head">
     <p class="kicker">Comments</p>
-    {{- if $g.repoID }}<p class="comments-note">登录 GitHub 后即可评论。</p>{{ end }}
   </div>
   {{- if and $g $g.repoID }}
   <div class="giscus-wrap">
@@ -25,7 +24,7 @@
   </div>
   {{- else }}
   <div class="comments-placeholder">
-    <p>评论区未启用。在 <code>hugo.toml</code> 的 <code>[params.giscus]</code> 中填入 <code>repoID</code> 与 <code>categoryID</code>，这里的占位会自动换成 Giscus。</p>
+    <p>还没有内容哦</p>
   </div>
   {{- end }}
 </section>

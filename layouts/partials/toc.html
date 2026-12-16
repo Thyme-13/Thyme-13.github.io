@@ -1,7 +1,10 @@
 {{- $toc := .TableOfContents -}}
 {{- if and $toc (ne $toc "<nav id=\"TableOfContents\"></nav>") }}
-<nav class="toc" aria-label="目录">
-  <p class="toc-title">本页目录</p>
+<nav class="toc" aria-label="章节大纲">
+  <div class="toc-head">
+    <p class="toc-title">大纲</p>
+    <button class="toc-num-toggle" type="button" aria-pressed="false">隐藏编号</button>
+  </div>
   <div class="toc-body">
     {{ $toc }}
   </div>

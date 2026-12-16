@@ -1,5 +1,5 @@
 baseURL = "https://thyme-13.github.io/"
-relativeURLs = true
+relativeURLs = false
 languageCode = "zh-cn"
 defaultContentLanguage = "zh-cn"
 title = "Thyme"
@@ -40,7 +40,7 @@ capitalizeListTitles = false
 
 [params]
   author = "Thyme"
-  subtitle = "二进制安全笔记"
+  subtitle = ""
   description = "二进制安全笔记。"
   github = "https://github.com/Thyme-13"
   email = ""

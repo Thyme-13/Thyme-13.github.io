@@ -1,146 +1,122 @@
-# Thyme
+# Thyme-13.github.io
 
-Hugo 静态站点，零 npm、零后端。写 Markdown 推到 `main`，GitHub Actions 自动构建并发布到 GitHub Pages。
+个人主页 + 博客。写完 Markdown 推到 `main`，GitHub Actions 自动构建，GitHub Pages 发布。
 
-线上地址：<https://thyme-13.github.io/>
+---
 
 ## 本地预览
+
+在仓库根目录运行：
 
 ```bash
 hugo server -D
 ```
 
-没装 Hugo 的话，用本机这份 portable 版本：
+打开 <http://localhost:1313/>，`Ctrl+C` 停止。
 
-```bash
-"D:/code/ctf/Agent_learn/.tools/hugo/hugo.exe" server -D
-```
+- `-D`：显示草稿
+- `--port 1314`：换端口
+- `--bind 0.0.0.0`：局域网设备访问
 
-## 结构
+需要 Hugo **0.140.0 extended** 及以上版本，且必须与 `.github/workflows/deploy.yml` 中的版本一致，否则线上可能构建失败。Hugo 未加入 PATH 时，用你本机安装的可执行文件路径代替上面的 `hugo`。
 
-```
-content/
-├── blog/               博客
-│   ├── binary-security/    pwn / reverse / ctf-writeup
-│   ├── algorithm/          data-structure / dp / graph / contest
-│   ├── dev/                pwntools / tools / projects
-│   └── cloud-native/       docker / k8s / cloud-security
-├── portfolio/          作品集
-├── gallery/            相册
-├── about/              关于我
-├── archives.md         归档
-└── _index.md           首页
-```
-
-一级页面就四个：博客、作品集、相册、关于我。导航和首页入口都从这里读 `site.Sections`，顺序由 `_index.md` 的 `weight` 决定。
-
-## 首页
-
-封面式单屏，文字靠左，右侧整块留给手绘图。
-
-```
-[标识 + 副标]                              [GitHub][主题]
-
-  欢迎来访。
-  WELCOME TO THYME
-
-[博客] · [作品集] · [相册] · [关于我]
-```
-
-改文案只动 `content/_index.md`：
-
-```yaml
-hero:
-  hello: "欢迎来访。"
-  helloEn: "Welcome to Thyme"
-```
-
-换背景图：图放 `static/images/hero.jpg`，取消 `image` 那行注释。
-
-```yaml
-  image: "/images/hero.jpg"
-  tone: light     # 图偏浅/纸白底时加这行
-```
-
-- 默认（不写 `tone`）：左侧压暗遮罩 + 浅色字，适合暗调图
-- `tone: light`：纸色调遮罩 + 墨色字，适合白底手绘
-
-遮罩是三层叠加（左向渐变 0.8→0、底部 0.55、顶部 0.42），保证任何图上文字都可读，右侧留亮给画面主体。
-构图建议：主体放右侧 55% 区域内，左下留白给标题，别压到中间那条基线上。
+---
 
 ## 写文章
 
 ```bash
-hugo new blog/binary-security/pwn/ret2dlresolve/index.md
+hugo new content/blog/binary-security/pwn/ret2dlresolve/index.md
 ```
 
-图片放同一个目录，正文用相对路径引用。front matter：
+图片放文章同目录，正文用相对路径引用，移动栏目时路径不用改。
 
-| 字段 | 说明 |
+| 字段 | 用途 |
 | --- | --- |
 | `title` | 标题 |
 | `date` | 日期 |
-| `description` | 一句话摘要，用于列表和分享卡片 |
-| `categories` | `Pwn` / `Algorithm` / `Dev` / `Cloud native` |
-| `tags` | 自由标签 |
+| `description` | 列表与分享摘要 |
+| `categories` | 分类 |
+| `tags` | 标签 |
 | `series` | 连载名 |
-| `draft` | `true` 不发布 |
+| `draft` | `true` 为草稿，不上站 |
+
+一次提交只改一篇，commit message 用 `post: 标题`。
+
+---
+
+## 目录结构
+
+```
+blog/
+├── content/                  内容（Markdown）
+│   ├── _index.md             首页配置
+│   ├── blog/                 博客
+│   ├── dev/                  开发
+│   ├── journal/              日志
+│   ├── about/                关于我
+│   └── archives.md           归档
+├── layouts/                  页面模板（自建，无外部主题）
+├── assets/                   样式与脚本
+├── static/                   图片、字体、光标、favicon
+├── .github/workflows/        Pages 部署流程
+└── hugo.toml                 站点配置
+```
+
+一级栏目为博客 / 开发 / 日志 / 关于我。新增一级栏目：建目录 + 一个 `_index.md`，用 `weight` 控制顺序，导航与首页入口自动更新。归档只收录 `blog` 与 `dev`。
+
+---
+
+## 首页配置
+
+`content/_index.md` 的 `hero` 字段：
+
+| 字段 | 用途 |
+| --- | --- |
+| `title` | 封面标题 |
+| `sub` | 封面副标题 |
+| `image` | 背景图路径，图片放 `static/images/` |
+| `tone` | 浅色图片设为 `light`，文字用深色 |
+
+---
+
+## 样式与资源
+
+只列改动入口，具体参数在文件内调整。
+
+| 想改什么 | 改哪个文件 |
+| --- | --- |
+| 配色、字体、光标、圆角 | `assets/css/main.css` 顶部变量 |
+| 代码高亮 | `assets/css/chroma-*.css`（`hugo gen chromastyles` 生成） |
+| 主题切换、代码复制、目录高亮、光斑 | `assets/js/main.js` |
+| 页面结构 | `layouts/` |
+| 站点标题、URL、GitHub、评论 | `hugo.toml` |
+
+主题自建，不引入外部主题或 npm 依赖。
+
+---
+
+## 评论
+
+用 giscus，配置写在 `hugo.toml` 的 `[params.giscus]`：
+
+1. 仓库开启 Discussions，安装 giscus app
+2. 到 <https://giscus.app> 获取 `repoID` 与 `categoryID`
+3. 填入 `[params.giscus]`
+
+---
 
 ## 发布
 
 ```bash
-git add . && git commit -m "post: 标题" && git push
+git add -A
+git commit -m "post: 标题"
+git push origin main
 ```
 
-## 上线前
+推送后 Actions 自动构建发布，约 1 分钟。上线前确认：
 
-1. 仓库名必须是 `Thyme-13.github.io`，否则 `baseURL` 对不上。
-2. `Settings → Pages → Source` 选 **GitHub Actions**。
-3. 评论：仓库开 **Discussions**，到 <https://giscus.app> 取 `repoID` / `categoryID`，填进 `hugo.toml` 的 `[params.giscus]`。
+1. 仓库名为 `Thyme-13.github.io`，与 `baseURL` 一致
+2. Settings → Pages → Source 选 **GitHub Actions**
+3. 仓库为 Public
 
-## 待填
-
-- `hugo.toml` → giscus 的 `repoID` / `categoryID`、`params.email`
-- `content/about/_index.md` → 学校/专业、邮箱
-
-## 示例文章
-
-标题以「示例 ·」开头的四篇只用于预览排版，可整目录删除：
-
-```
-content/blog/binary-security/pwn/example-ret2text/
-content/blog/algorithm/dp/example-dp/
-content/blog/dev/pwntools/example-script/
-content/blog/cloud-native/docker/example-escape/
-```
-
-## 视觉
-
-| 变量 | 亮色 | 暗色 |
-| --- | --- | --- |
-| `--paper` | `#f5f0e4` | `#0f1412` |
-| `--ink` | `#15120f` | `#eae6da` |
-| `--accent` | `#3e7c69` | `#79c3a4` |
-| `--seal` | `#b5643c` | `#c9774c` |
-
-三套字体各管一段：
-
-| 用途 | 字体栈 |
-| --- | --- |
-| 展示级标题 | `LXGW WenKai → Noto Serif SC → Songti SC → STSong → SimSun` |
-| 英文标签 / 副标 / 导航 | `Inter → Segoe UI → system-ui`（Inter 已自托管在 `static/fonts/`，两个字重共 48KB） |
-| 代码 / 日期 / 标签 | 系统等宽，只留给代码和元信息 |
-
-正文保持黑体。中文长文用宋体会明显拖慢阅读，这条不让步。
-
-想把标题换成霞鹜文楷（更贴手绘气质）：把字体文件放进 `static/fonts/`，在 `main.css` 顶部加一条 `@font-face`，`--font-display` 里已经把 `LXGW WenKai` 排在第一位，装上就生效。注意中文 webfont 体积大（完整版 5MB+，子集也要 300KB 起），国内首屏要权衡。
-
-图标：猫耳 logo、favicon、404 的猫、列表 hover 爪印、文末朱印。
-光标：默认墨色猫爪，可点元素青碧猫爪，正文段落为文本光标。不想要就删掉 `body` 的 `cursor: var(--cursor-paw)`。
-
-## 样式落点
-
-- `assets/css/main.css` —— 全部样式，顶部变量控制配色、字体、光标
-- `assets/css/chroma-*.css` —— 代码高亮，`hugo gen chromastyles` 生成
-- `assets/js/main.js` —— 主题切换、代码复制、目录高亮
-- `layouts/` —— 全部模板，无外部主题
+站点地址：<https://thyme-13.github.io/>

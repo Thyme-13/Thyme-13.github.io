@@ -1,0 +1,17 @@
+{{- $cls := .class | default "cat" -}}
+<svg class="{{ $cls }}" viewBox="0 0 140 118" role="img" aria-label="一只坐着的猫">
+  <defs>
+    <mask id="cat-eyes">
+      <rect width="140" height="118" fill="#fff"/>
+      <circle cx="61" cy="42" r="6" fill="#000"/>
+      <circle cx="83" cy="42" r="6" fill="#000"/>
+    </mask>
+  </defs>
+  <g fill="currentColor" mask="url(#cat-eyes)">
+    <path d="M47 108 V83 Q47 67 70 67 Q93 67 93 83 V108 Z"/>
+    <path d="M46 27 L42 4 L66 17 Z"/>
+    <path d="M94 27 L98 4 L74 17 Z"/>
+    <circle cx="70" cy="43" r="28"/>
+  </g>
+  <path d="M93 101 q18 10 22 -12" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+</svg>
