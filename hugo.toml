@@ -42,6 +42,7 @@ capitalizeListTitles = false
   author = "Thyme"
   subtitle = ""
   description = "二进制安全笔记。"
+  homeTagline = "Welcome"
   github = "https://github.com/Thyme-13"
   email = ""
 

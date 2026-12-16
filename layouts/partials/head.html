@@ -3,7 +3,7 @@
 <meta name="color-scheme" content="light dark">
 
 {{- $pageTitle := .Title -}}
-{{- if .IsHome }}{{ $pageTitle = printf "%s · %s" site.Title site.Params.description }}{{ else }}{{ $pageTitle = printf "%s · %s" .Title site.Title }}{{ end }}
+{{- if .IsHome }}{{ $pageTitle = printf "%s · %s" site.Title (site.Params.homeTagline | default site.Params.description) }}{{ else }}{{ $pageTitle = printf "%s · %s" .Title site.Title }}{{ end }}
 <title>{{ $pageTitle }}</title>
 
 {{- $desc := site.Params.description -}}
