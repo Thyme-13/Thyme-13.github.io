@@ -1,13 +1,15 @@
 {{ define "main" }}
 {{- $d := site.Data.about -}}
-<div class="container rs-page">
-  <div class="rs-sticky-bar">
+<div class="rs-sticky-bar">
+  <div class="container rs-crumb-row">
     <div class="crumb">
       {{- with .Parent }}<a class="crumb-back" href="{{ .RelPermalink }}" aria-label="返回上一级">←</a>{{ end }}
       <span class="crumb-cur">{{ .Title }}</span>
     </div>
     <p class="kicker">{{ with .Params.kicker }}{{ . }}{{ else }}About{{ end }}</p>
   </div>
+</div>
+<div class="container rs-page">
   <section class="page-head rs-head-block">
     <h1>{{ .Title }}</h1>
   </section>
