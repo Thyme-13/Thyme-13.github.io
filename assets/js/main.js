@@ -25,11 +25,100 @@
     document.querySelectorAll("[data-i18n-title-zh]").forEach(function (el) {
       el.setAttribute("title", en ? el.dataset.i18nTitleEn : el.dataset.i18nTitleZh);
     });
+    document.querySelectorAll("[data-i18n-placeholder-zh]").forEach(function (el) {
+      el.setAttribute("placeholder", en ? el.dataset.i18nPlaceholderEn : el.dataset.i18nPlaceholderZh);
+    });
     document.dispatchEvent(new CustomEvent("langchange", { detail: { lang: lang } }));
   }
   var storedLang = "zh";
   try { storedLang = localStorage.getItem("lang") === "en" ? "en" : "zh"; } catch (e) {}
   applyLang(storedLang);
+
+  /* ---------------- 主题 / 语言切换：柔和过渡 ---------------- */
+  function remember(key, value) {
+    try { localStorage.setItem(key, value); } catch (e) {}
+  }
+  var langSwitchTimer = null;
+  var langSwitchEndTimer = null;
+  var targetLang = root.dataset.lang === "en" ? "en" : "zh";
+  function switchLang(next) {
+    targetLang = next;
+    remember("lang", next);
+    if (langSwitchTimer) clearTimeout(langSwitchTimer);
+    if (langSwitchEndTimer) clearTimeout(langSwitchEndTimer);
+    if (reduce.matches) {
+      root.classList.remove("lang-out", "lang-in");
+      applyLang(next);
+      return;
+    }
+    // 先柔和淡出当前语言，再切换 DOM 文案并淡入新语言，避免整页重影
+    root.classList.remove("lang-in");
+    root.classList.add("lang-out");
+    langSwitchTimer = setTimeout(function () {
+      langSwitchTimer = null;
+      applyLang(targetLang);
+      root.classList.remove("lang-out");
+      root.classList.add("lang-in");
+      langSwitchEndTimer = setTimeout(function () {
+        root.classList.remove("lang-in");
+        langSwitchEndTimer = null;
+      }, 280);
+    }, 110);
+  }
+
+  var themeVtToken = 0;
+  var themeFallbackTimer = null;
+  function switchTheme(next, btn, e) {
+    remember("theme", next);
+    var apply = function () { root.dataset.theme = next; };
+    if (typeof document.startViewTransition !== "function" || reduce.matches) {
+      root.classList.add("theme-anim");
+      apply();
+      if (themeFallbackTimer) clearTimeout(themeFallbackTimer);
+      themeFallbackTimer = setTimeout(function () {
+        root.classList.remove("theme-anim");
+      }, 460);
+      return;
+    }
+    var rect = btn && btn.getBoundingClientRect ? btn.getBoundingClientRect() : null;
+    var pointer = e && e.detail > 0 && typeof e.clientX === "number";
+    var x = pointer ? e.clientX : (rect ? rect.left + rect.width / 2 : window.innerWidth - 48);
+    var y = pointer ? e.clientY : (rect ? rect.top + rect.height / 2 : 44);
+    var radius = Math.hypot(
+      Math.max(x, window.innerWidth - x),
+      Math.max(y, window.innerHeight - y)
+    );
+    var token = ++themeVtToken;
+    var vt;
+    try {
+      vt = document.startViewTransition(apply);
+    } catch (err) {
+      root.classList.add("theme-anim");
+      apply();
+      themeFallbackTimer = setTimeout(function () {
+        root.classList.remove("theme-anim");
+      }, 460);
+      return;
+    }
+    vt.ready.then(function () {
+      if (token !== themeVtToken) return;
+      try {
+        root.animate(
+          {
+            clipPath: [
+              "circle(0px at " + x + "px " + y + "px)",
+              "circle(" + radius + "px at " + x + "px " + y + "px)",
+            ],
+          },
+          {
+            duration: 560,
+            easing: "cubic-bezier(0.22, 0.61, 0.36, 1)",
+            pseudoElement: "::view-transition-new(root)",
+          }
+        );
+      } catch (err) {}
+    }).catch(function () {});
+  }
 
   /* ---------------- 全局交互（事件委托，跨页面常驻） ---------------- */
   document.addEventListener("click", function (e) {
@@ -37,16 +126,12 @@
     if (!target || !target.closest) return;
     var langBtn = target.closest(".lang-toggle");
     if (langBtn) {
-      var nextLang = root.dataset.lang === "en" ? "zh" : "en";
-      try { localStorage.setItem("lang", nextLang); } catch (err) {}
-      applyLang(nextLang);
+      switchLang(targetLang === "en" ? "zh" : "en");
       return;
     }
     var themeBtn = target.closest(".theme-toggle");
     if (themeBtn) {
-      var nextTheme = root.dataset.theme === "dark" ? "light" : "dark";
-      root.dataset.theme = nextTheme;
-      try { localStorage.setItem("theme", nextTheme); } catch (err) {}
+      switchTheme(root.dataset.theme === "dark" ? "light" : "dark", themeBtn, e);
     }
   });
 
@@ -229,6 +314,155 @@
     }
   }
 
+  /* 欢迎页命令行：只按关键字（标题/简介/标签/正文）与标签名检索 */
+  function initHomeSearch(tdir) {
+    var input = tdir.querySelector(".tdir-input");
+    var tree = tdir.querySelector(".tdir-tree");
+    var results = tdir.querySelector(".tdir-results");
+    var dataEl = document.getElementById("tdir-index");
+    if (!input || !tree || !results || !dataEl) return;
+    var data;
+    try { data = JSON.parse(dataEl.textContent); } catch (e) { return; }
+    function lower(v) { return String(v == null ? "" : v).toLowerCase(); }
+    var posts = (data.posts || []).map(function (p) {
+      var g = Array.isArray(p.g) ? p.g : [];
+      return {
+        u: p.u,
+        t: p.t || "",
+        te: p.te || p.t || "",
+        g: g,
+        hay: lower([p.t, p.te, p.d, p.de, p.c, g.join(" ")].join(" \n")),
+      };
+    });
+    var tags = (data.tags || []).map(function (g) {
+      return { u: g.u, n: g.n || "", c: g.c || 0, hay: lower(g.n) };
+    });
+
+    function escapeRe(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+    function appendHighlighted(parent, text, tokens) {
+      if (!tokens.length) { parent.textContent = text; return; }
+      var re = new RegExp("(" + tokens.map(escapeRe).join("|") + ")", "gi");
+      var last = 0, m;
+      while ((m = re.exec(text))) {
+        if (m.index > last) parent.appendChild(document.createTextNode(text.slice(last, m.index)));
+        var mark = document.createElement("mark");
+        mark.textContent = m[0];
+        parent.appendChild(mark);
+        last = m.index + m[0].length;
+        if (!m[0].length) re.lastIndex++;
+      }
+      if (last < text.length) parent.appendChild(document.createTextNode(text.slice(last)));
+    }
+
+    function addRow(list, kind, title, meta, href, index, tokens) {
+      var li = document.createElement("li");
+      var a = document.createElement("a");
+      a.className = "tdir-res";
+      a.href = href;
+      a.style.setProperty("--ri", index);
+      var k = document.createElement("span");
+      k.className = "tdir-res-kind";
+      k.textContent = kind;
+      var main = document.createElement("span");
+      main.className = "tdir-res-main";
+      var ttl = document.createElement("span");
+      ttl.className = "tdir-res-title";
+      appendHighlighted(ttl, title, tokens);
+      var mt = document.createElement("span");
+      mt.className = "tdir-res-meta";
+      mt.textContent = meta;
+      main.appendChild(ttl);
+      main.appendChild(mt);
+      a.appendChild(k);
+      a.appendChild(main);
+      li.appendChild(a);
+      list.appendChild(li);
+    }
+
+    function render() {
+      var raw = input.value.trim();
+      var tokens = lower(raw).split(/\s+/).filter(Boolean);
+      if (!tokens.length) {
+        results.hidden = true;
+        results.textContent = "";
+        tree.hidden = false;
+        tdir.classList.remove("is-searching");
+        return;
+      }
+      tdir.classList.add("is-searching");
+      tree.hidden = true;
+      results.hidden = false;
+      results.textContent = "";
+
+      var tagHits = tags.filter(function (g) {
+        return tokens.every(function (tk) { return g.hay.indexOf(tk) !== -1; });
+      });
+      var postHits = posts.filter(function (p) {
+        return tokens.every(function (tk) { return p.hay.indexOf(tk) !== -1; });
+      });
+      var total = tagHits.length + postHits.length;
+
+      var head = document.createElement("p");
+      head.className = "tdir-res-head";
+      head.setAttribute("aria-live", "polite");
+      var cmd = document.createElement("b");
+      cmd.textContent = 'grep "' + raw + '" ~/thyme';
+      head.appendChild(cmd);
+      head.appendChild(document.createTextNode(
+        " · " + (isEn() ? total + (total === 1 ? " match" : " matches") : total + " 条结果")
+      ));
+      var caret = document.createElement("em");
+      caret.setAttribute("aria-hidden", "true");
+      head.appendChild(caret);
+      results.appendChild(head);
+
+      if (!total) {
+        var empty = document.createElement("p");
+        empty.className = "tdir-res-empty";
+        empty.textContent = t("没有匹配的文章或标签。", "No matching posts or tags.");
+        results.appendChild(empty);
+        return;
+      }
+
+      var ul = document.createElement("ul");
+      ul.className = "tdir-res-list";
+      var idx = 0;
+      var en = isEn();
+      tagHits.forEach(function (g) {
+        addRow(ul, "tag", "#" + g.n, t(g.c + " 篇", g.c + (g.c === 1 ? " post" : " posts")), g.u, idx++, tokens);
+      });
+      postHits.forEach(function (p) {
+        var meta = p.g.length ? p.g.map(function (x) { return "#" + x; }).join(" ") : p.u;
+        addRow(ul, "post", en ? (p.te || p.t) : p.t, meta, p.u, idx++, tokens);
+      });
+      results.appendChild(ul);
+    }
+
+    input.addEventListener("input", render);
+    input.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        input.value = "";
+        render();
+      } else if (e.key === "Enter") {
+        var first = results.querySelector("a.tdir-res");
+        if (first) {
+          e.preventDefault();
+          first.click();
+        }
+      } else if (e.key === "ArrowDown") {
+        var target = results.querySelector("a.tdir-res");
+        if (target) {
+          e.preventDefault();
+          target.focus();
+        }
+      }
+    });
+    on(document, "langchange", function () {
+      if (input.value.trim()) render();
+    });
+  }
+
   /* 首页：初始留白，滚轮下滑后在留白区逐行渲染目录树 */
   function initHome() {
     var tdir = document.querySelector(".tdir");
@@ -236,6 +470,7 @@
     if (!tdir || !main) return;
     var rows = tdir.querySelectorAll(".tdir-head, .tdir-row, .tdir-child");
     for (var i = 0; i < rows.length; i++) rows[i].style.setProperty("--i", i);
+    initHomeSearch(tdir);
     var started = false;
     var offs = [];
     function listen(target, type, fn, opts) {
@@ -476,8 +711,10 @@
     var anchor = keptScript || keptGoo || null;
     document.body.insertBefore(frag, anchor);
 
-    // 评论等内嵌脚本由 DOMParser 导入后处于惰性状态，重新创建以触发执行
+    // 评论等内嵌脚本由 DOMParser 导入后处于惰性状态，重新创建以触发执行（JSON 数据脚本保持原样）
     document.querySelectorAll("#main script").forEach(function (old) {
+      var type = (old.getAttribute("type") || "").trim().toLowerCase();
+      if (type && type !== "text/javascript" && type !== "application/javascript" && type !== "module") return;
       var src = old.getAttribute("src") || "";
       if (src && /\/js\/main[.-]/.test(src)) return;
       var fresh = document.createElement("script");

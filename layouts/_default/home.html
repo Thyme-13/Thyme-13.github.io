@@ -32,8 +32,14 @@
       <nav class="tdir" aria-label="主导航" data-i18n-aria-zh="主导航" data-i18n-aria-en="Main navigation">
         <div class="tdir-head">
           <span class="tdir-prompt" aria-hidden="true">›</span>
-          <span class="tdir-cwd">tree ~/thyme</span>
-          <span class="tdir-count">{{ len site.Sections }} entries</span>
+          <label class="tdir-cmd">
+            <span class="tdir-cwd" aria-hidden="true">thyme ~ $</span>
+            <input class="tdir-input" id="tdir-input" name="q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false"
+              placeholder="搜索关键字或标签…" aria-label="搜索关键字或标签"
+              data-i18n-placeholder-zh="搜索关键字或标签…" data-i18n-placeholder-en="Search keywords or tags…"
+              data-i18n-aria-zh="搜索关键字或标签" data-i18n-aria-en="Search keywords or tags">
+          </label>
+          <span class="tdir-hint" aria-hidden="true"><span class="i18n-zh">关键字 / 标签</span><span class="i18n-en">keywords / tags</span></span>
         </div>
         <ul class="tdir-tree">
           {{- range $i, $s := site.Sections }}
@@ -69,7 +75,28 @@
           </li>
           {{- end }}
         </ul>
+        <div class="tdir-results" hidden></div>
       </nav>
+      {{- $posts := slice -}}
+      {{- range sort site.RegularPages "Date" "desc" -}}
+        {{- $tags := slice -}}
+        {{- range .GetTerms "tags" -}}{{- $tags = $tags | append .LinkTitle -}}{{- end -}}
+        {{- $desc := .Params.description | default "" -}}
+        {{- $posts = $posts | append (dict
+          "u" .RelPermalink
+          "t" .Title
+          "te" (.Params.title_en | default .Title)
+          "d" $desc
+          "de" (.Params.description_en | default $desc)
+          "g" $tags
+          "c" (.Plain | replaceRE `\s+` " " | htmlUnescape)
+        ) -}}
+      {{- end -}}
+      {{- $tagList := slice -}}
+      {{- range $name, $term := site.Taxonomies.tags -}}
+        {{- $tagList = $tagList | append (dict "u" $term.Page.RelPermalink "n" $term.Page.LinkTitle "c" (len $term)) -}}
+      {{- end -}}
+      <script type="application/json" id="tdir-index">{{ dict "posts" $posts "tags" $tagList | jsonify | safeJS }}</script>
       </div>
       <div class="welcome-scroll" aria-hidden="true">
         <span class="welcome-scroll-text">scroll</span>
