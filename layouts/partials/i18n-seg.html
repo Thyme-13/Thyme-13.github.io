@@ -1,0 +1,7 @@
+{{- $raw := printf "%v" . -}}
+{{- $dec := $raw -}}
+{{- $u := urls.Parse (printf "http://x/%s" $raw) -}}
+{{- if $u -}}{{- $dec = strings.TrimPrefix "/" $u.Path -}}{{- end -}}
+{{- $zh := partial "zh-name.html" $dec -}}
+{{- $en := partial "en-name.html" $dec -}}
+{{- partial "i18n-text.html" (dict "zh" $zh "en" $en) -}}

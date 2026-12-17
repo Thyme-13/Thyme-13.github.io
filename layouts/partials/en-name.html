@@ -1,0 +1,13 @@
+{{- $raw := printf "%v" . -}}
+{{- $clean := partial "zh-name.html" $raw -}}
+{{- $map := site.Data.terms | default dict -}}
+{{- $en := "" -}}
+{{- with index $map $raw -}}
+  {{- $en = . -}}
+{{- else -}}
+  {{- with index $map $clean -}}
+    {{- $en = . -}}
+  {{- end -}}
+{{- end -}}
+{{- if not $en -}}{{- $en = $raw -}}{{- end -}}
+{{- return $en -}}

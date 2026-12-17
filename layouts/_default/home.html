@@ -49,7 +49,7 @@
             <a class="tdir-row" href="{{ $s.RelPermalink }}">
               <span class="tdir-branch" aria-hidden="true">{{ if $last }}└─{{ else }}├─{{ end }}</span>
               <span class="tdir-main">
-                <span class="tdir-seg">{{ $s.Section }}/</span>
+                <span class="tdir-seg">{{ partial "i18n-seg.html" $s.Section }}/</span>
                 <span class="tdir-title">{{ partial "i18n-title.html" $s }}</span>
               </span>
               {{- with $s.Description }}<span class="tdir-desc">{{ partial "i18n-desc.html" $s }}</span>{{ end }}
@@ -63,7 +63,7 @@
                 <a class="tdir-child" href="{{ $c.RelPermalink }}">
                   <span class="tdir-cbranch" aria-hidden="true">{{ if $clast }}└─{{ else }}├─{{ end }}</span>
                   <span class="tdir-cmain">
-                    <span class="tdir-cseg">{{ path.Base (strings.TrimSuffix "/" $c.RelPermalink) }}/</span>
+                    <span class="tdir-cseg">{{ partial "i18n-seg.html" (path.Base (strings.TrimSuffix "/" (urls.Parse $c.RelPermalink).Path)) }}/</span>
                     <span class="tdir-ctitle">{{ partial "i18n-title.html" $c }}</span>
                   </span>
                   {{- with $c.Description }}<span class="tdir-cdesc">{{ partial "i18n-desc.html" $c }}</span>{{ end }}

@@ -4,8 +4,13 @@
 
 {{- $siteDescZh := site.Params.description -}}
 {{- $siteDescEn := site.Params.description_en | default $siteDescZh -}}
-{{- $titleZh := .Title -}}
-{{- $titleEn := .Params.title_en | default .Title -}}
+{{- $rawTitle := .Title -}}
+{{- $titleZh := $rawTitle -}}
+{{- $titleEn := .Params.title_en | default $rawTitle -}}
+{{- if ne .Kind "page" -}}
+  {{- $titleZh = partial "zh-name.html" $rawTitle -}}
+  {{- $titleEn = .Params.title_en | default (partial "en-name.html" $rawTitle) -}}
+{{- end -}}
 {{- $pageTitleZh := "" -}}
 {{- $pageTitleEn := "" -}}
 {{- if .IsHome -}}
@@ -28,7 +33,7 @@
 {{- $descEn := $siteDescEn -}}
 {{- if not .IsHome -}}
   {{- $pZh := .Params.description | default "" -}}
-  {{- $pEn := .Params.description_en | default $pZh -}}
+  {{- $pEn := .Params.description_en | default (partial "en-name.html" $pZh) -}}
   {{- with $pZh -}}{{- $descZh = . -}}{{- end -}}
   {{- with $pEn -}}{{- $descEn = . -}}{{- end -}}
 {{- end -}}
@@ -53,17 +58,6 @@
     } catch (e) {
       document.documentElement.dataset.theme = "light";
     }
-    try {
-      if (localStorage.getItem("lang") === "en") {
-        document.documentElement.dataset.lang = "en";
-        document.documentElement.lang = "en";
-        var t = document.querySelector("title");
-        if (t && t.dataset.i18nZh) t.textContent = t.dataset.i18nEn;
-        document.querySelectorAll("[data-i18n-content-zh]").forEach(function (el) {
-          el.setAttribute("content", el.dataset.i18nContentEn);
-        });
-      }
-    } catch (e) {}
   })();
 </script>
 

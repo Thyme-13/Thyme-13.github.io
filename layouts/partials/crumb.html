@@ -17,7 +17,7 @@
       {{- $last := eq (add $i 1) (len $segs) -}}
       {{- $isCur := and $last (ne $p.Kind "page") -}}
       <span class="crumb-sep" aria-hidden="true">/</span>
-      {{- if $isCur }}<span class="crumb-cur">{{ $seg }}</span>{{- else }}<a class="crumb-seg" href="{{ (printf "%s/" $acc) | relURL }}">{{ $seg }}</a>{{- end -}}
+      {{- if $isCur }}<span class="crumb-cur">{{ partial "i18n-seg.html" $seg }}</span>{{- else }}<a class="crumb-seg" href="{{ (printf "%s/" $acc) | relURL }}">{{ partial "i18n-seg.html" $seg }}</a>{{- end -}}
     {{- end }}
   </span>
 </nav>

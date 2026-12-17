@@ -1,3 +1,4 @@
-{{- $zh := .Title -}}
-{{- $en := .Params.title_en | default $zh -}}
+{{- $raw := .Title -}}
+{{- $zh := partial "zh-name.html" $raw -}}
+{{- $en := .Params.title_en | default (partial "en-name.html" $raw) -}}
 {{- partial "i18n-text.html" (dict "zh" $zh "en" $en) -}}

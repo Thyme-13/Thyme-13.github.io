@@ -1,0 +1,32 @@
+# 中文目录名 / 栏目名的英文显示映射（用于没有 title_en 时自动切换英文）
+# 匹配时会先去掉 Obsidian 风格的 "0_" "1_" 数字前缀。
+# 以后新增中文栏目，只需在这里补一行：中文名: English Name
+导航: Atlas
+基础: Basics
+通用基础: Fundamentals
+系统与命令行: Linux & Shell
+编程与数据结构: Programming & Data Structures
+底层与汇编: Low-level & Assembly
+编码与加密: Encoding & Crypto
+栈溢出: Stack Overflow
+ROP: ROP
+基本ROP: Basic ROP
+高级ROP: Advanced ROP
+进阶: Advanced
+控制流: Control Flow
+栈技巧: Stack Tricks
+格式化字符串: Format String
+堆: Heap
+堆利用: Heap Exploitation
+其他: Other
+二进制安全: Binary Security
+逆向: Reverse
+逆向工程: Reverse Engineering
+逆向基础: Reverse Basics
+题解: Writeups
+云原生: Cloud Native
+算法: Algorithms
+比赛: Contest
+内核: Kernel
+浏览器: Browser
+杂项: Misc

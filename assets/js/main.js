@@ -30,9 +30,9 @@
     });
     document.dispatchEvent(new CustomEvent("langchange", { detail: { lang: lang } }));
   }
-  var storedLang = "zh";
-  try { storedLang = localStorage.getItem("lang") === "en" ? "en" : "zh"; } catch (e) {}
-  applyLang(storedLang);
+  /* 每次进入站点默认中文；SPA 站内跳转期间保留当前会话的语言选择，刷新后回到中文 */
+  try { localStorage.removeItem("lang"); } catch (e) {}
+  applyLang("zh");
 
   /* ---------------- 主题 / 语言切换：柔和过渡 ---------------- */
   function remember(key, value) {
@@ -43,7 +43,6 @@
   var targetLang = root.dataset.lang === "en" ? "en" : "zh";
   function switchLang(next) {
     targetLang = next;
-    remember("lang", next);
     if (langSwitchTimer) clearTimeout(langSwitchTimer);
     if (langSwitchEndTimer) clearTimeout(langSwitchEndTimer);
     if (reduce.matches) {

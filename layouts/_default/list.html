@@ -6,7 +6,7 @@
   <div class="page-main">
     <section class="page-head">
       {{ partial "crumb.html" . }}
-      <p class="kicker">{{ with .Params.kicker }}{{ . }}{{ else }}{{ .Parent.Title }}{{ end }}</p>
+      <p class="kicker">{{ with .Params.kicker }}{{ partial "i18n-seg.html" . }}{{ else }}{{ partial "i18n-title.html" .Parent }}{{ end }}</p>
       <h1>{{ partial "i18n-title.html" . }}</h1>
       {{- if .Params.description }}<p class="page-desc">{{ partial "i18n-desc.html" . }}</p>{{ end }}
       {{- with .Content }}<div class="prose page-prose">{{ . }}</div>{{ end }}
