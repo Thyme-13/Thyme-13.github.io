@@ -1,5 +1,6 @@
 # 关于我 · 简历数据
 # 改这里即可更新页面，模板会自动渲染。period 写在节点上会显示在标题右侧。
+# 带 _en 的字段是英文版文本，缺省时回退中文。
 
 profile:
   name: "Thyme"
@@ -8,59 +9,84 @@ profile:
   avatar: "/images/head.jpg"
   links:
     - label: "GitHub"
+      label_en: "GitHub"
       url: "https://github.com/Thyme-13"
       icon: github
     - label: "邮箱"
+      label_en: "Email"
       url: "mailto:1991465842@qq.com"
       icon: mail
     - label: "CSDN"
+      label_en: "CSDN"
       url: "https://blog.csdn.net/2604_97716375"
       icon: ""
 
 timeline:
   - title: "教育经历"
+    title_en: "Education"
     period: ""
     items:
       - title: "四川省邛崃一中"
+        title_en: "Qionglai No. 1 High School, Sichuan"
         period: "2023 — 2026"
+        period_en: "2023 — 2026"
         desc: ""
+        desc_en: ""
         tags: []
         children:
           - title: "第六届 AIIC 全国金奖"
+            title_en: "6th AIIC National Gold Award"
             period: "2023.9"
             desc: ""
+            desc_en: ""
             tags: []
           - title: "CSP2024 入门 · 三等奖"
+            title_en: "CSP2024 Entry · Third Prize"
             period: "2024"
             desc: "100/400，高二。"
+            desc_en: "100/400, Grade 11."
             tags: []
           - title: "CSP2024 提高 · 三等奖"
+            title_en: "CSP2024 Advanced · Third Prize"
             period: "2024"
             desc: "100/400，高二。"
+            desc_en: "100/400, Grade 11."
             tags: []
           - title: "CSP2025 入门 · 三等奖"
+            title_en: "CSP2025 Entry · Third Prize"
             period: "2025"
             desc: "150/400，高三。"
+            desc_en: "150/400, Grade 12."
             tags: []
           - title: "NOIP2025"
+            title_en: "NOIP2025"
             period: "2025.12"
             desc: "70 分，未获奖。"
+            desc_en: "70 pts, no award."
             tags: []
       - title: "成都信息工程大学"
+        title_en: "Chengdu University of Information Technology"
         period: "2026 — 至今"
+        period_en: "2026 — Present"
         desc: "在读。"
+        desc_en: "Currently enrolled."
         tags: []
         children:
           - title: "2026 极客大挑战 · 校内新生赛道二等奖"
+            title_en: "2026 Geek Challenge · Freshman Track Second Prize"
             period: "2026.11"
             desc: ""
+            desc_en: ""
             tags: []
           - title: "蓝桥杯 C/C++ 本科组校赛三等奖"
+            title_en: "Lanqiao Cup C/C++ Undergraduate Campus Contest Third Prize"
             period: "2026.12"
             desc: ""
+            desc_en: ""
             tags: []
 
   - title: "项目经历"
+    title_en: "Projects"
     period: ""
     items: []
 

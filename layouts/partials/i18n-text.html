@@ -1,0 +1,3 @@
+{{- $zh := .zh -}}
+{{- $en := .en | default $zh -}}
+{{- if eq $zh $en -}}{{- $zh -}}{{- else -}}<span class="i18n-zh">{{ $zh }}</span><span class="i18n-en">{{ $en }}</span>{{- end -}}

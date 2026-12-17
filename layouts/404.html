@@ -3,11 +3,11 @@
   <div class="container">
     {{ partial "cat.html" (dict "class" "cat-404") }}
     <p class="kicker">404</p>
-    <h1>这一页被小黑叼走了</h1>
-    <p class="page-desc">链接可能已经改过，或者它从未被写过。</p>
+    <h1>{{ partial "i18n-text.html" (dict "zh" "这一页被小黑叼走了" "en" "This page was carried off by the cat") }}</h1>
+    <p class="page-desc">{{ partial "i18n-text.html" (dict "zh" "链接可能已经改过，或者它从未被写过。" "en" "The link may have changed, or this page was never written.") }}</p>
     <div class="hero-meta">
-      <a class="hero-link" href="{{ "/" | relURL }}">回到首页<span class="arr">→</span></a>
-      <a class="hero-link" href="{{ "/archives/" | relURL }}">看归档<span class="arr">→</span></a>
+      <a class="hero-link" href="{{ "/" | relURL }}">{{ partial "i18n-text.html" (dict "zh" "回到首页" "en" "Back to home") }}<span class="arr">→</span></a>
+      <a class="hero-link" href="{{ "/archives/" | relURL }}">{{ partial "i18n-text.html" (dict "zh" "看归档" "en" "View archive") }}<span class="arr">→</span></a>
     </div>
   </div>
 </section>

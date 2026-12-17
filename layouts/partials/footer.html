@@ -1,13 +1,15 @@
+{{- $siteDescZh := site.Params.description -}}
+{{- $siteDescEn := site.Params.description_en | default $siteDescZh -}}
 <footer class="site-foot">
   <div class="container foot-inner">
     <div class="foot-left">
       <p class="foot-name">{{ site.Params.author | default site.Title }}</p>
-      <p class="foot-desc">{{ site.Params.description }}</p>
+      <p class="foot-desc">{{ partial "i18n-text.html" (dict "zh" $siteDescZh "en" $siteDescEn) }}</p>
     </div>
     <div class="foot-right">
       <div class="foot-links">
         <a href="{{ site.Params.github }}" target="_blank" rel="noopener">GitHub</a>
-        <a href="{{ "/archives/" | relURL }}">归档</a>
+        <a href="{{ "/archives/" | relURL }}">{{ partial "i18n-text.html" (dict "zh" "归档" "en" "Archive") }}</a>
         <a href="{{ "/index.xml" | relURL }}">RSS</a>
       </div>
       <p class="foot-copy">© {{ now.Year }} {{ site.Params.author | default site.Title }} · Built with Hugo</p>

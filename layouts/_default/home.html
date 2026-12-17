@@ -1,26 +1,83 @@
 {{ define "main" }}
-{{- $hero := .Params.hero -}}
-{{- $img := "" -}}
-{{- with $hero.image }}{{ $img = . }}{{ end -}}
-{{- if hasPrefix $img "/" }}{{ $img = strings.TrimPrefix "/" $img }}{{ end -}}
-{{- $tone := $hero.tone | default "dark" -}}
+{{- $about := site.Data.about -}}
+{{- $profile := $about.profile -}}
+<section class="welcome" id="top" aria-label="首页" data-i18n-aria-zh="首页" data-i18n-aria-en="Home">
+  <div class="welcome-board">
+    <header class="welcome-top">
+      <a class="welcome-id" href="{{ "/about/" | relURL }}">
+        <span class="welcome-avatar">
+          {{- with $profile.avatar }}<img src="{{ . | relURL }}" alt="" width="60" height="60">{{ else }}<span class="welcome-avatar-ph" aria-hidden="true"></span>{{ end }}
+        </span>
+        <span class="welcome-idtext">
+          <span class="welcome-name">{{ site.Params.author | default site.Title }}</span>
+          <span class="welcome-quote">{{ partial "i18n-text.html" (dict
+            "zh" "唯有递归栈弹出叶子节点之时，每棵二叉树的叶子，才从栈顶的孤点落回各自的位置"
+            "en" "Only when the recursion stack pops a leaf node does each leaf of the binary tree return from the lone point at the stack top to its own place") }}</span>
+        </span>
+      </a>
+      <div class="welcome-tools">
+        <a class="welcome-tool" href="{{ site.Params.github }}" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
+          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38l-.01-1.49c-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.4 7.4 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48l-.01 2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        </a>
+        <button class="welcome-tool theme-toggle" type="button" aria-label="切换深浅色" data-i18n-aria-zh="切换深浅色" data-i18n-aria-en="Toggle theme" title="切换深浅色" data-i18n-title-zh="切换深浅色" data-i18n-title-en="Toggle theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4l-1.6 1.6M7 17l-1.6 1.6"/></g></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="welcome-tool lang-toggle" type="button" aria-label="切换语言" data-i18n-aria-zh="切换语言" data-i18n-aria-en="Switch language" title="语言：简体中文（点击切换英文）" data-i18n-title-zh="语言：简体中文（点击切换英文）" data-i18n-title-en="Language: English (click to switch to Chinese)"><span class="i18n-zh">CN</span><span class="i18n-en">EN</span></button>
+      </div>
+    </header>
 
-<section class="hero{{ if $img }} hero--art{{ if eq $tone "light" }} hero--tone-light{{ end }}{{ end }}" id="top">
-  {{- if $img }}
-  <div class="hero-media"><img src="{{ $img }}" alt="" fetchpriority="high" decoding="async"></div>
-  <div class="hero-scrim" aria-hidden="true"></div>
-  {{- end }}
-  <div class="hero-inner container">
-    <h1 class="hero-title"><span data-type-text>{{ $hero.title }}</span></h1>
-    <p class="hero-sub"><span data-type-text>{{ $hero.sub }}</span><span class="hero-cursor" aria-hidden="true">_</span></p>
+    <main class="welcome-main" id="welcome-main">
+      <div class="welcome-tree-stage">
+      <nav class="tdir" aria-label="主导航" data-i18n-aria-zh="主导航" data-i18n-aria-en="Main navigation">
+        <div class="tdir-head">
+          <span class="tdir-prompt" aria-hidden="true">›</span>
+          <span class="tdir-cwd">tree ~/thyme</span>
+          <span class="tdir-count">{{ len site.Sections }} entries</span>
+        </div>
+        <ul class="tdir-tree">
+          {{- range $i, $s := site.Sections }}
+          {{- $hasKids := gt (len $s.Sections) 0 }}
+          {{- $last := eq (add $i 1) (len site.Sections) }}
+          <li class="tdir-item{{ if $hasKids }} has-kids{{ end }}{{ if $last }} is-last{{ end }}">
+            <a class="tdir-row" href="{{ $s.RelPermalink }}">
+              <span class="tdir-branch" aria-hidden="true">{{ if $last }}└─{{ else }}├─{{ end }}</span>
+              <span class="tdir-main">
+                <span class="tdir-seg">{{ $s.Section }}/</span>
+                <span class="tdir-title">{{ partial "i18n-title.html" $s }}</span>
+              </span>
+              {{- with $s.Description }}<span class="tdir-desc">{{ partial "i18n-desc.html" $s }}</span>{{ end }}
+              <span class="tdir-arrow" aria-hidden="true">↗</span>
+            </a>
+            {{- with $s.Sections }}
+            <ul class="tdir-children">
+              {{- range $j, $c := . }}
+              {{- $clast := eq (add $j 1) (len $s.Sections) }}
+              <li>
+                <a class="tdir-child" href="{{ $c.RelPermalink }}">
+                  <span class="tdir-cbranch" aria-hidden="true">{{ if $clast }}└─{{ else }}├─{{ end }}</span>
+                  <span class="tdir-cmain">
+                    <span class="tdir-cseg">{{ path.Base (strings.TrimSuffix "/" $c.RelPermalink) }}/</span>
+                    <span class="tdir-ctitle">{{ partial "i18n-title.html" $c }}</span>
+                  </span>
+                  {{- with $c.Description }}<span class="tdir-cdesc">{{ partial "i18n-desc.html" $c }}</span>{{ end }}
+                </a>
+              </li>
+              {{- end }}
+            </ul>
+            {{- end }}
+          </li>
+          {{- end }}
+        </ul>
+      </nav>
+      </div>
+      <div class="welcome-scroll" aria-hidden="true">
+        <span class="welcome-scroll-text">scroll</span>
+        <span class="welcome-scroll-line"></span>
+      </div>
+    </main>
+
+    <span class="welcome-foot">© {{ now.Year }} {{ site.Params.author | default site.Title }}</span>
   </div>
-  <nav class="hero-entries container" aria-label="主导航">
-    {{- range site.Sections }}
-    <a href="{{ .RelPermalink }}">{{ .Title }}</a>
-    {{- end }}
-  </nav>
-  <footer class="hero-foot container">
-    <span>© {{ now.Year }} {{ site.Params.author | default site.Title }}</span>
-  </footer>
 </section>
 {{ end }}

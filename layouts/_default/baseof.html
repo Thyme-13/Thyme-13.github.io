@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="{{ site.LanguageCode | default "zh-CN" }}" data-theme="light">
+<html lang="{{ site.LanguageCode | default "zh-CN" }}" data-theme="light" data-lang="zh">
 <head>
   {{- partial "head.html" . -}}
 </head>
 <body>
-  <a class="skip" href="#main">跳到正文</a>
+  <a class="skip" href="#main">{{ partial "i18n-text.html" (dict "zh" "跳到正文" "en" "Skip to content") }}</a>
   {{- partial "nav.html" . -}}
   <main id="main">
     {{- block "main" . }}{{ end -}}

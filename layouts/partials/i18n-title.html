@@ -1,0 +1,3 @@
+{{- $zh := .Title -}}
+{{- $en := .Params.title_en | default $zh -}}
+{{- partial "i18n-text.html" (dict "zh" $zh "en" $en) -}}

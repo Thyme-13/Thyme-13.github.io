@@ -1,7 +1,7 @@
 {{- if gt .TotalPages 1 }}
-<nav class="paginator" aria-label="分页">
-  {{- with .Prev }}<a class="pager-btn" href="{{ .URL }}">← 上一页</a>{{ else }}<span class="pager-btn is-disabled">← 上一页</span>{{ end }}
+<nav class="paginator" aria-label="分页" data-i18n-aria-zh="分页" data-i18n-aria-en="Pagination">
+  {{- with .Prev }}<a class="pager-btn" href="{{ .URL }}">{{ partial "i18n-text.html" (dict "zh" "← 上一页" "en" "← Previous") }}</a>{{ else }}<span class="pager-btn is-disabled">{{ partial "i18n-text.html" (dict "zh" "← 上一页" "en" "← Previous") }}</span>{{ end }}
   <span class="pager-count">{{ .PageNumber }} / {{ .TotalPages }}</span>
-  {{- with .Next }}<a class="pager-btn" href="{{ .URL }}">下一页 →</a>{{ else }}<span class="pager-btn is-disabled">下一页 →</span>{{ end }}
+  {{- with .Next }}<a class="pager-btn" href="{{ .URL }}">{{ partial "i18n-text.html" (dict "zh" "下一页 →" "en" "Next →") }}</a>{{ else }}<span class="pager-btn is-disabled">{{ partial "i18n-text.html" (dict "zh" "下一页 →" "en" "Next →") }}</span>{{ end }}
 </nav>
 {{- end }}

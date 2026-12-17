@@ -4,10 +4,10 @@
     <span class="rs-mark" aria-hidden="true"></span>
     <div class="rs-body">
       <div class="rs-head">
-        <span class="rs-title">{{ $node.title }}</span>
-        {{- with $node.period }}<span class="rs-period">{{ . }}</span>{{ end -}}
+        <span class="rs-title">{{ partial "i18n-text.html" (dict "zh" $node.title "en" ($node.title_en | default $node.title)) }}</span>
+        {{- with $node.period }}<span class="rs-period">{{ partial "i18n-text.html" (dict "zh" . "en" ($node.period_en | default .)) }}</span>{{ end -}}
       </div>
-      {{- with $node.desc }}<p class="rs-desc">{{ . }}</p>{{ end -}}
+      {{- with $node.desc }}<p class="rs-desc">{{ partial "i18n-text.html" (dict "zh" . "en" ($node.desc_en | default .)) }}</p>{{ end -}}
       {{- with $node.tags }}
       <ul class="rs-tags">
         {{- range . }}<li class="rs-tag">{{ . }}</li>{{ end -}}

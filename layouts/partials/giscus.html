@@ -24,7 +24,7 @@
   </div>
   {{- else }}
   <div class="comments-placeholder">
-    <p>还没有内容哦</p>
+    <p>{{ partial "i18n-text.html" (dict "zh" "还没有内容哦" "en" "Comments are not configured yet.") }}</p>
   </div>
   {{- end }}
 </section>

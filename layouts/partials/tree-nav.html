@@ -3,8 +3,8 @@
 {{- $rootName := index (strings.Split $rel "/") 0 -}}
 {{- $root := site.GetPage "section" $rootName -}}
 {{- with $root -}}
-<aside class="tree-nav" aria-label="栏目树">
-  <p class="tree-nav-title">{{ .Title }}</p>
+<aside class="tree-nav" aria-label="栏目树" data-i18n-aria-zh="栏目树" data-i18n-aria-en="Section tree">
+  <p class="tree-nav-title">{{ partial "i18n-title.html" . }}</p>
   <ul class="tree-root">
     {{- range .Pages -}}
     {{- partial "tree-branch.html" (dict "node" . "current" $current "root" $root) -}}

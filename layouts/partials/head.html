@@ -2,19 +2,44 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 
-{{- $pageTitle := .Title -}}
-{{- if .IsHome }}{{ $pageTitle = printf "%s · %s" site.Title (site.Params.homeTagline | default site.Params.description) }}{{ else }}{{ $pageTitle = printf "%s · %s" .Title site.Title }}{{ end }}
-<title>{{ $pageTitle }}</title>
+{{- $siteDescZh := site.Params.description -}}
+{{- $siteDescEn := site.Params.description_en | default $siteDescZh -}}
+{{- $titleZh := .Title -}}
+{{- $titleEn := .Params.title_en | default .Title -}}
+{{- $pageTitleZh := "" -}}
+{{- $pageTitleEn := "" -}}
+{{- if .IsHome -}}
+  {{- $tag := site.Params.homeTagline | default site.Params.description -}}
+  {{- $pageTitleZh = printf "%s · %s" site.Title $tag -}}
+  {{- $pageTitleEn = printf "%s · %s" site.Title $tag -}}
+{{- else -}}
+  {{- if eq .Kind "404" -}}
+    {{- $titleZh = "页面未找到" -}}
+    {{- $titleEn = "Page not found" -}}
+  {{- else if eq .Kind "taxonomy" -}}
+    {{- if eq .Data.Plural "tags" -}}{{- $titleZh = "标签" -}}{{- $titleEn = "Tags" -}}
+    {{- else if eq .Data.Plural "categories" -}}{{- $titleZh = "分类" -}}{{- $titleEn = "Categories" -}}
+    {{- else if eq .Data.Plural "series" -}}{{- $titleZh = "系列" -}}{{- $titleEn = "Series" -}}{{- end -}}
+  {{- end -}}
+  {{- $pageTitleZh = printf "%s · %s" $titleZh site.Title -}}
+  {{- $pageTitleEn = printf "%s · %s" $titleEn site.Title -}}
+{{- end -}}
+{{- $descZh := $siteDescZh -}}
+{{- $descEn := $siteDescEn -}}
+{{- if not .IsHome -}}
+  {{- $pZh := .Params.description | default "" -}}
+  {{- $pEn := .Params.description_en | default $pZh -}}
+  {{- with $pZh -}}{{- $descZh = . -}}{{- end -}}
+  {{- with $pEn -}}{{- $descEn = . -}}{{- end -}}
+{{- end -}}
+<title data-i18n-zh="{{ $pageTitleZh }}" data-i18n-en="{{ $pageTitleEn }}">{{ $pageTitleZh }}</title>
 
-{{- $desc := site.Params.description -}}
-{{- with .Params.description }}{{ $desc = . }}{{ end -}}
-{{- if .IsHome }}{{ $desc = site.Params.description }}{{ end }}
-<meta name="description" content="{{ $desc }}">
+<meta name="description" content="{{ $descZh }}" data-i18n-content-zh="{{ $descZh }}" data-i18n-content-en="{{ $descEn }}">
 <link rel="canonical" href="{{ .Permalink }}">
 
 <meta property="og:site_name" content="{{ site.Title }}">
-<meta property="og:title" content="{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }}{{ end }}">
-<meta property="og:description" content="{{ $desc }}">
+<meta property="og:title" content="{{ if .IsHome }}{{ site.Title }}{{ else }}{{ $titleZh }}{{ end }}" data-i18n-content-zh="{{ if .IsHome }}{{ site.Title }}{{ else }}{{ $titleZh }}{{ end }}" data-i18n-content-en="{{ if .IsHome }}{{ site.Title }}{{ else }}{{ $titleEn }}{{ end }}">
+<meta property="og:description" content="{{ $descZh }}" data-i18n-content-zh="{{ $descZh }}" data-i18n-content-en="{{ $descEn }}">
 <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
 <meta property="og:url" content="{{ .Permalink }}">
 <meta name="twitter:card" content="summary">
@@ -28,6 +53,17 @@
     } catch (e) {
       document.documentElement.dataset.theme = "light";
     }
+    try {
+      if (localStorage.getItem("lang") === "en") {
+        document.documentElement.dataset.lang = "en";
+        document.documentElement.lang = "en";
+        var t = document.querySelector("title");
+        if (t && t.dataset.i18nZh) t.textContent = t.dataset.i18nEn;
+        document.querySelectorAll("[data-i18n-content-zh]").forEach(function (el) {
+          el.setAttribute("content", el.dataset.i18nContentEn);
+        });
+      }
+    } catch (e) {}
   })();
 </script>
 

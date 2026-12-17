@@ -20,7 +20,6 @@ capitalizeListTitles = false
 [taxonomies]
   tag = "tags"
   category = "categories"
-  series = "series"
 
 [outputs]
   home = ["HTML", "RSS"]
@@ -42,6 +41,7 @@ capitalizeListTitles = false
   author = "Thyme"
   subtitle = ""
   description = "二进制安全笔记。"
+  description_en = "Binary security notes."
   homeTagline = "Welcome"
   github = "https://github.com/Thyme-13"
   email = ""

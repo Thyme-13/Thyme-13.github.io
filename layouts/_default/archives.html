@@ -4,8 +4,8 @@
 <section class="page-head">
   <div class="container">
     <p class="kicker">Archive</p>
-    <h1>归档</h1>
-    <p class="page-desc">全部 {{ len $posts }} 篇，按时间倒序。</p>
+    <h1>{{ partial "i18n-text.html" (dict "zh" "归档" "en" "Archive") }}</h1>
+    <p class="page-desc">{{ partial "i18n-text.html" (dict "zh" (printf "全部 %d 篇，按时间倒序。" (len $posts)) "en" (printf "All %d posts, newest first." (len $posts))) }}</p>
   </div>
 </section>
 
@@ -21,7 +21,7 @@
           <a href="{{ .RelPermalink }}">
             <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "01-02" }}</time>
             <span class="archive-title">{{ .Title }}</span>
-            <em class="archive-line">{{ .CurrentSection.Title }}</em>
+            <em class="archive-line">{{ partial "i18n-title.html" .CurrentSection }}</em>
           </a>
         </li>
         {{- end }}

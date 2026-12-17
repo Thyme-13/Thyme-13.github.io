@@ -3,7 +3,7 @@
   <div class="container">
     <p class="kicker">{{ .Data.Plural }}</p>
     <h1>{{ .Title }}</h1>
-    <p class="page-desc">共 {{ len .Pages }} 篇。</p>
+    <p class="page-desc">{{ partial "i18n-text.html" (dict "zh" (printf "共 %d 篇。" (len .Pages)) "en" (printf "%d posts." (len .Pages))) }}</p>
   </div>
 </section>
 

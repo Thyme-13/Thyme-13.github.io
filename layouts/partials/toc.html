@@ -1,9 +1,9 @@
 {{- $toc := .TableOfContents -}}
 {{- if and $toc (ne $toc "<nav id=\"TableOfContents\"></nav>") }}
-<nav class="toc" aria-label="章节大纲">
+<nav class="toc" aria-label="章节大纲" data-i18n-aria-zh="章节大纲" data-i18n-aria-en="Outline">
   <div class="toc-head">
-    <p class="toc-title">大纲</p>
-    <button class="toc-num-toggle" type="button" aria-pressed="false">隐藏编号</button>
+    <p class="toc-title">{{ partial "i18n-text.html" (dict "zh" "大纲" "en" "Contents") }}</p>
+    <button class="toc-num-toggle" type="button" aria-pressed="false" data-label-hide-zh="隐藏编号" data-label-hide-en="Hide numbers" data-label-show-zh="显示编号" data-label-show-en="Show numbers">隐藏编号</button>
   </div>
   <div class="toc-body">
     {{ $toc }}

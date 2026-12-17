@@ -6,7 +6,7 @@
       <h3>{{ .Title }}</h3>
       {{- with .Params.description }}<p>{{ . }}</p>{{ end }}
       <div class="post-row-meta">
-        <span class="post-row-line">{{ with $section.Params.kicker }}{{ . }}{{ else }}{{ $section.Title }}{{ end }}</span>
+        <span class="post-row-line">{{ with $section.Params.kicker }}{{ . }}{{ else }}{{ partial "i18n-title.html" $section }}{{ end }}</span>
         {{- with .GetTerms "tags" }}{{ range first 3 . }}<span class="tag">{{ .LinkTitle }}</span>{{ end }}{{ end }}
       </div>
     </div>

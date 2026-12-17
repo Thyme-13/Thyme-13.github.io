@@ -1,0 +1,23 @@
+{{- $p := . -}}
+{{- $rel := strings.TrimPrefix "/" $p.RelPermalink -}}
+{{- $rel = strings.TrimSuffix "/" $rel -}}
+{{- $segs := split $rel "/" -}}
+{{- if and (eq $p.Kind "page") (gt (len $segs) 0) -}}
+  {{- $segs = first (sub (len $segs) 1) $segs -}}
+{{- end -}}
+<nav class="crumb crumb--tree" aria-label="面包屑" data-i18n-aria-zh="面包屑" data-i18n-aria-en="Breadcrumb">
+  {{- with $p.Parent }}<a class="crumb-back" href="{{ .RelPermalink }}" aria-label="返回上一级" data-i18n-aria-zh="返回上一级" data-i18n-aria-en="Back to parent"><span aria-hidden="true">←</span></a>{{ end }}
+  <span class="crumb-stem">
+    <span class="crumb-prompt" aria-hidden="true">›</span>
+    <span class="crumb-cmd">tree</span>
+    <a class="crumb-root" href="{{ "/" | relURL }}">~/thyme</a>
+    {{- $acc := "" -}}
+    {{- range $i, $seg := $segs }}
+      {{- $acc = printf "%s/%s" $acc $seg -}}
+      {{- $last := eq (add $i 1) (len $segs) -}}
+      {{- $isCur := and $last (ne $p.Kind "page") -}}
+      <span class="crumb-sep" aria-hidden="true">/</span>
+      {{- if $isCur }}<span class="crumb-cur">{{ $seg }}</span>{{- else }}<a class="crumb-seg" href="{{ (printf "%s/" $acc) | relURL }}">{{ $seg }}</a>{{- end -}}
+    {{- end }}
+  </span>
+</nav>
