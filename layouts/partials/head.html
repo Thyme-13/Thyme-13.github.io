@@ -58,6 +58,12 @@
     } catch (e) {
       document.documentElement.dataset.theme = "light";
     }
+    try {
+      var rw = localStorage.getItem("readWidth");
+      if (rw === "narrow" || rw === "normal" || rw === "wide") {
+        document.documentElement.dataset.readWidth = rw;
+      }
+    } catch (e) {}
   })();
 </script>
 

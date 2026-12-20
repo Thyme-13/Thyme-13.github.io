@@ -119,10 +119,28 @@
     }).catch(function () {});
   }
 
+  /* ---------------- 文章宽度（窄 / 标准 / 宽） ---------------- */
+  var READ_WIDTHS = ["narrow", "normal", "wide"];
+  function applyReadWidth(w, persist) {
+    if (READ_WIDTHS.indexOf(w) < 0) w = "normal";
+    root.dataset.readWidth = w;
+    document.querySelectorAll(".width-ctl button").forEach(function (b) {
+      var on = b.dataset.readWidth === w;
+      b.classList.toggle("is-active", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    if (persist) remember("readWidth", w);
+  }
+
   /* ---------------- 全局交互（事件委托，跨页面常驻） ---------------- */
   document.addEventListener("click", function (e) {
     var target = e.target;
     if (!target || !target.closest) return;
+    var widthBtn = target.closest(".width-ctl button");
+    if (widthBtn) {
+      applyReadWidth(widthBtn.dataset.readWidth, true);
+      return;
+    }
     var langBtn = target.closest(".lang-toggle");
     if (langBtn) {
       switchLang(targetLang === "en" ? "zh" : "en");
@@ -519,6 +537,7 @@
     initCopyButtons();
     initToc();
     initHome();
+    applyReadWidth(root.dataset.readWidth || "normal", false);
   }
 
   /* ---------------- 站内跳转：现场渲染（无刷新路由） ---------------- */

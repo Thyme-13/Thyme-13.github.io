@@ -1,6 +1,10 @@
 # 中文目录名 / 栏目名的英文显示映射（用于没有 title_en 时自动切换英文）
 # 匹配时会先去掉 Obsidian 风格的 "0_" "1_" 数字前缀。
 # 以后新增中文栏目，只需在这里补一行：中文名: English Name
+Writeups: Writeups
+writeups: Writeups
+geek2026: Geek 2026
+pwn: Pwn
 导航: Atlas
 基础: Basics
 通用基础: Fundamentals

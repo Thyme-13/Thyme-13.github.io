@@ -14,6 +14,11 @@
           <span class="dot"></span>
           <span>{{ partial "i18n-text.html" (dict "zh" (printf "%d 分钟" .ReadingTime) "en" (printf "%d min read" .ReadingTime)) }}</span>
           {{- if .Params.draft }}<span class="dot"></span><span class="post-draft">{{ partial "i18n-text.html" (dict "zh" "草稿" "en" "Draft") }}</span>{{ end }}
+          <div class="width-ctl" role="group" aria-label="文章宽度" data-i18n-aria-zh="文章宽度" data-i18n-aria-en="Article width">
+            <button type="button" data-read-width="narrow" aria-pressed="false"><span class="i18n-zh">窄</span><span class="i18n-en">Narrow</span></button>
+            <button type="button" data-read-width="normal" aria-pressed="true" class="is-active"><span class="i18n-zh">标准</span><span class="i18n-en">Default</span></button>
+            <button type="button" data-read-width="wide" aria-pressed="false"><span class="i18n-zh">宽</span><span class="i18n-en">Wide</span></button>
+          </div>
         </div>
         {{- with .GetTerms "tags" }}
         <div class="post-tags">
