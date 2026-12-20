@@ -13,6 +13,8 @@
           <time datetime="{{ .Date.Format "2006-01-02" }}">{{ partial "i18n-text.html" (dict "zh" (.Date.Format "2006 年 01 月 02 日") "en" (.Date.Format "Jan 02, 2006")) }}</time>
           <span class="dot"></span>
           <span>{{ partial "i18n-text.html" (dict "zh" (printf "%d 分钟" .ReadingTime) "en" (printf "%d min read" .ReadingTime)) }}</span>
+          {{- $purl := .Params.problem_url | default .Params.link }}
+          {{- with $purl }}<span class="dot"></span><a class="post-problem" href="{{ . }}" target="_blank" rel="noopener">{{ partial "i18n-text.html" (dict "zh" "题目链接" "en" "Problem") }}<span aria-hidden="true"> ↗</span></a>{{ end }}
           {{- if .Params.draft }}<span class="dot"></span><span class="post-draft">{{ partial "i18n-text.html" (dict "zh" "草稿" "en" "Draft") }}</span>{{ end }}
           <div class="width-ctl" role="group" aria-label="文章宽度" data-i18n-aria-zh="文章宽度" data-i18n-aria-en="Article width">
             <button type="button" data-read-width="narrow" aria-pressed="false"><span class="i18n-zh">窄</span><span class="i18n-en">Narrow</span></button>
