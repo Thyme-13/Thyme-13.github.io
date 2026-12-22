@@ -541,19 +541,13 @@
   function loadMermaid() {
     if (window.mermaid) return Promise.resolve(window.mermaid);
     if (mermaidScriptPromise) return mermaidScriptPromise;
-    mermaidScriptPromise = new Promise(function (resolve, reject) {
-      var script = document.createElement("script");
-      script.src = "/js/mermaid.min.js";
-      script.async = true;
-      script.onload = function () {
-        if (window.mermaid) resolve(window.mermaid);
-        else { mermaidScriptPromise = null; reject(new Error("mermaid unavailable")); }
-      };
-      script.onerror = function () {
-        mermaidScriptPromise = null;
-        reject(new Error("mermaid load failed"));
-      };
-      document.head.appendChild(script);
+    // 使用按需拆分（code splitting）的 ESM 版 Mermaid：只加载核心与流程图分片
+    mermaidScriptPromise = import("/js/mermaid/mermaid.esm.min.js").then(function (mod) {
+      window.mermaid = mod.default || mod;
+      return window.mermaid;
+    }).catch(function (err) {
+      mermaidScriptPromise = null;
+      throw err;
     });
     return mermaidScriptPromise;
   }

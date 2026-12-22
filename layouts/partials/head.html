@@ -41,6 +41,12 @@
 
 <meta name="description" content="{{ $descZh }}" data-i18n-content-zh="{{ $descZh }}" data-i18n-content-en="{{ $descEn }}">
 <link rel="canonical" href="{{ .Permalink }}">
+{{- if and .IsPage (strings.Contains .RawContent "```mermaid") }}
+<link rel="modulepreload" href="{{ "js/mermaid/mermaid.esm.min.js" | relURL }}">
+<link rel="modulepreload" href="{{ "js/mermaid/chunk-YJBNTQBL.js" | relURL }}">
+<link rel="modulepreload" href="{{ "js/mermaid/flowDiagram-aadb13b0-BNWABEZF.js" | relURL }}">
+<link rel="modulepreload" href="{{ "js/mermaid/flowDiagram-v2-f2119625-UQQQEYQE.js" | relURL }}">
+{{- end }}
 
 <meta property="og:site_name" content="{{ site.Title }}">
 <meta property="og:title" content="{{ if .IsHome }}{{ site.Title }}{{ else }}{{ $titleZh }}{{ end }}" data-i18n-content-zh="{{ if .IsHome }}{{ site.Title }}{{ else }}{{ $titleZh }}{{ end }}" data-i18n-content-en="{{ if .IsHome }}{{ site.Title }}{{ else }}{{ $titleEn }}{{ end }}">
