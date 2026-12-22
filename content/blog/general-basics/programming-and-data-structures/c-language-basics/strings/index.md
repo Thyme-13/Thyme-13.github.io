@@ -2,7 +2,7 @@
 title: "C语言基础 · 字符串"
 date: 2026-12-22
 weight: 5
-description: "字符串与 \0 约定、多串存放、输入输出、string.h 常用函数及手动实现、sprintf/sscanf 与 strtok 切分、内存块函数、处理模式与综合示例。"
+description: "字符串基础、多串存放、输入输出、string.h 常用函数及手动实现、sprintf/sscanf 与 strtok 切分、内存块函数、处理模式与综合示例。"
 tags:
   - "C语言"
 ---
