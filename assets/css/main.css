@@ -2445,3 +2445,53 @@ html.theme-anim body *::after {
 }
 .theme-toggle:hover svg { transform: rotate(16deg); }
 .theme-toggle:active svg { transform: rotate(-18deg) scale(0.88); }
+
+/* ---------------- Mermaid 图表 ---------------- */
+.mermaid-diagram {
+  margin: 22px 0;
+  padding: 18px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.mermaid-diagram svg {
+  display: block;
+  margin: 0 auto;
+  max-width: 100%;
+  height: auto;
+}
+.mermaid-diagram.is-loading:not(.is-rendered) {
+  display: grid;
+  place-items: center;
+  min-height: 96px;
+}
+.mermaid-loading {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  color: var(--ink-faint);
+}
+.mermaid-diagram.is-error {
+  padding: 0;
+  border-style: dashed;
+  background: var(--code-bg);
+}
+.mermaid-diagram.is-error pre {
+  margin: 0;
+  padding: 16px;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  white-space: pre;
+}
+.mermaid-diagram .nodeLabel,
+.mermaid-diagram .edgeLabel {
+  font-family: var(--font-sans);
+}
+@media (max-width: 640px) {
+  .mermaid-diagram { padding: 12px 8px; }
+}

@@ -533,10 +533,159 @@
     listen(window, "touchmove", onTouchMove, { passive: true });
   }
 
+  /* ---------------- Mermaid 图表：按需加载、跟随明暗主题 ---------------- */
+  var mermaidScriptPromise = null;
+  var mermaidRenderToken = 0;
+  var mermaidSeq = 0;
+
+  function loadMermaid() {
+    if (window.mermaid) return Promise.resolve(window.mermaid);
+    if (mermaidScriptPromise) return mermaidScriptPromise;
+    mermaidScriptPromise = new Promise(function (resolve, reject) {
+      var script = document.createElement("script");
+      script.src = "/js/mermaid.min.js";
+      script.async = true;
+      script.onload = function () {
+        if (window.mermaid) resolve(window.mermaid);
+        else { mermaidScriptPromise = null; reject(new Error("mermaid unavailable")); }
+      };
+      script.onerror = function () {
+        mermaidScriptPromise = null;
+        reject(new Error("mermaid load failed"));
+      };
+      document.head.appendChild(script);
+    });
+    return mermaidScriptPromise;
+  }
+
+  function mermaidConfig() {
+    var cs = getComputedStyle(root);
+    var v = function (name) { return cs.getPropertyValue(name).trim(); };
+    var paper = v("--paper");
+    var ink = v("--ink");
+    var inkSoft = v("--ink-soft");
+    var line = v("--line-strong");
+    var accent = v("--accent");
+    var accentSoft = v("--accent-soft");
+    var card = v("--card") || paper;
+    return {
+      startOnLoad: false,
+      securityLevel: "strict",
+      theme: "base",
+      fontFamily: '"Inter", "LXGW WenKai", "PingFang SC", "Microsoft YaHei", sans-serif',
+      themeVariables: {
+        background: paper,
+        mainBkg: accentSoft,
+        primaryColor: accentSoft,
+        primaryTextColor: ink,
+        primaryBorderColor: accent,
+        secondaryColor: card,
+        secondaryTextColor: ink,
+        secondaryBorderColor: line,
+        tertiaryColor: paper,
+        tertiaryTextColor: inkSoft,
+        tertiaryBorderColor: line,
+        lineColor: accent,
+        textColor: ink,
+        nodeTextColor: ink,
+        edgeLabelBackground: paper,
+        clusterBkg: card,
+        clusterBorder: line,
+        titleColor: ink,
+        fontSize: "14px"
+      },
+      flowchart: {
+        htmlLabels: true,
+        curve: "basis",
+        useMaxWidth: true,
+        padding: 14,
+        nodeSpacing: 42,
+        rankSpacing: 46
+      }
+    };
+  }
+
+  function mermaidFallback(holder) {
+    var src = holder.getAttribute("data-src") || "";
+    holder.classList.remove("is-loading", "is-rendered");
+    holder.classList.add("is-error");
+    holder.textContent = "";
+    var pre = document.createElement("pre");
+    var code = document.createElement("code");
+    code.className = "language-mermaid";
+    code.textContent = src;
+    pre.appendChild(code);
+    holder.appendChild(pre);
+  }
+
+  function renderMermaidDiagrams() {
+    var holders = Array.prototype.slice.call(document.querySelectorAll(".mermaid-diagram"));
+    if (!holders.length) return;
+    var token = ++mermaidRenderToken;
+    loadMermaid().then(function (mermaid) {
+      if (token !== mermaidRenderToken) return;
+      try { mermaid.initialize(mermaidConfig()); } catch (e) {}
+      var chain = Promise.resolve();
+      holders.forEach(function (holder) {
+        var src = holder.getAttribute("data-src") || "";
+        if (!src) return;
+        chain = chain.then(function () {
+          if (token !== mermaidRenderToken) return;
+          holder.classList.add("is-loading");
+          var id = "mmd-" + (++mermaidSeq);
+          return mermaid.render(id, src).then(function (result) {
+            if (token !== mermaidRenderToken) return;
+            holder.innerHTML = result.svg;
+            holder.classList.remove("is-loading", "is-error");
+            holder.classList.add("is-rendered");
+            if (result.bindFunctions) {
+              try { result.bindFunctions(holder); } catch (e) {}
+            }
+          }).catch(function () {
+            if (token !== mermaidRenderToken) return;
+            mermaidFallback(holder);
+          });
+        });
+      });
+    }).catch(function () {
+      if (token !== mermaidRenderToken) return;
+      holders.forEach(mermaidFallback);
+    });
+  }
+
+  function initMermaid() {
+    var codes = document.querySelectorAll(
+      "#main code.language-mermaid, #main code[data-lang=\"mermaid\"]"
+    );
+    if (!codes.length) return;
+    Array.prototype.forEach.call(codes, function (code) {
+      var pre = code.parentNode;
+      if (!pre || pre.tagName !== "PRE") return;
+      var block = pre;
+      if (pre.parentElement && pre.parentElement.classList && pre.parentElement.classList.contains("highlight")) {
+        block = pre.parentElement;
+      }
+      var src = code.textContent.trim();
+      if (!src) return;
+      var holder = document.createElement("div");
+      holder.className = "mermaid-diagram is-loading";
+      holder.setAttribute("data-src", src);
+      holder.setAttribute("role", "img");
+      holder.setAttribute("aria-label", t("流程图", "Diagram"));
+      var loading = document.createElement("div");
+      loading.className = "mermaid-loading";
+      loading.innerHTML = '<span class="i18n-zh">渲染图表…</span><span class="i18n-en">Rendering diagram…</span>';
+      holder.appendChild(loading);
+      block.replaceWith(holder);
+    });
+    renderMermaidDiagrams();
+  }
+
   function initPage() {
     initCopyButtons();
     initToc();
     initHome();
+    initMermaid();
     applyReadWidth(root.dataset.readWidth || "normal", false);
   }
 
@@ -858,6 +1007,19 @@
   }
   try {
     history.replaceState({ spa: true, scrollY: window.scrollY }, "", location.href);
+  } catch (e) {}
+
+  // 明暗主题变化后重绘 Mermaid 图表
+  var mermaidThemeTimer = null;
+  try {
+    new MutationObserver(function () {
+      if (!document.querySelector(".mermaid-diagram")) return;
+      if (mermaidThemeTimer) clearTimeout(mermaidThemeTimer);
+      mermaidThemeTimer = setTimeout(function () {
+        mermaidThemeTimer = null;
+        renderMermaidDiagrams();
+      }, 90);
+    }).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
   } catch (e) {}
 
   initPage();
