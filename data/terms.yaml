@@ -10,6 +10,7 @@ pwn: Pwn
 通用基础: Fundamentals
 系统与命令行: Linux & Shell
 编程与数据结构: Programming & Data Structures
+C语言基础: C Language Basics
 底层与汇编: Low-level & Assembly
 编码与加密: Encoding & Crypto
 栈溢出: Stack Overflow
