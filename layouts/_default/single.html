@@ -40,13 +40,13 @@
 
       {{- if or .PrevInSection .NextInSection }}
       <nav class="post-pager" aria-label="上一篇与下一篇" data-i18n-aria-zh="上一篇与下一篇" data-i18n-aria-en="Previous and next post">
-        {{- with .PrevInSection }}
+        {{- with .NextInSection }}
         <a class="pager-link pager-prev" href="{{ .RelPermalink }}">
           <span class="pager-label">{{ partial "i18n-text.html" (dict "zh" "← 上一篇" "en" "← Previous") }}</span>
           <span class="pager-title">{{ .Title }}</span>
         </a>
         {{- end }}
-        {{- with .NextInSection }}
+        {{- with .PrevInSection }}
         <a class="pager-link pager-next" href="{{ .RelPermalink }}">
           <span class="pager-label">{{ partial "i18n-text.html" (dict "zh" "下一篇 →" "en" "Next →") }}</span>
           <span class="pager-title">{{ .Title }}</span>

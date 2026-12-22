@@ -1075,7 +1075,8 @@ a.chip:hover {
   transition: border-color 0.18s ease;
 }
 .pager-link:hover { border-color: var(--accent); }
-.pager-next { text-align: right; align-items: flex-end; }
+.pager-prev { grid-column: 1; text-align: left; align-items: flex-start; }
+.pager-next { grid-column: 2; text-align: right; align-items: flex-end; }
 .pager-label {
   font-family: var(--font-mono);
   font-size: 10.5px;
@@ -1362,7 +1363,10 @@ a.chip:hover {
   transition: max-width 0.28s cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 html[data-read-width="narrow"] .post-layout { --post-w: 1000px; }
-html[data-read-width="wide"] .post-layout { --post-w: 1360px; }
+html[data-read-width="wide"] .post-layout { --post-w: 100%; }
+@media (max-width: 760px) {
+  .width-ctl { display: none; }
+}
 .post-layout--tree {
   grid-template-columns: 176px minmax(0, 1fr) 186px;
   gap: 38px;
@@ -1428,8 +1432,6 @@ html[data-read-width="wide"] .post-layout { --post-w: 1360px; }
     padding-top: 0;
   }
   .post-row-date span { display: none; }
-  .post-pager { grid-template-columns: minmax(0, 1fr); }
-  .pager-next { text-align: left; align-items: flex-start; }
   .archive-list a { grid-template-columns: 42px minmax(0, 1fr); }
   .archive-line { display: none; }
   .foot-right { text-align: left; }

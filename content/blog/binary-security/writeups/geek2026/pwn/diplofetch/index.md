@@ -60,13 +60,13 @@ link: https://www.ctfplus.cn/problem-detail/2130585395467915264/description?prob
 	4. `launch_worker`：创建新线程。
 		```c
 		if ( worker_joinable )                        // 若线程未回收
-	  {
+	    {
 	    pthread_join(worker, 0);                    // 回收线程
 	    worker_joinable = 0;
-	  }
-	  task_phase[0] = 1;                            // 将phase_name设置为RUNNING
-	  if ( !pthread_attr_init(&attr) )              // 初始化
-	  {
+	    }
+	    task_phase[0] = 1;                            // 将phase_name设置为RUNNING
+	    if ( !pthread_attr_init(&attr) )              // 初始化
+	    {
 	    if ( pthread_attr_setstack(&attr, &worker_stack, 0x10000u) )// 以worker_stack为起点，在.bss段指定0x10000B空间作为栈空间
 	    {
 	      pthread_attr_destroy(&attr);              // 若栈空间设置失败，销毁属性对象（不是线程），phase_name改为REJECTED并返回
@@ -82,9 +82,9 @@ link: https://www.ctfplus.cn/problem-detail/2130585395467915264/description?prob
 	      puts("validation launched");
 	      return v3 - __readfsqword(0x28u);
 	    }
-	  }
-	  task_phase[0] = 4;                            // phase_name改为REJECTED
-	  puts("worker unavailable");
+	    }
+	    task_phase[0] = 4;                            // phase_name改为REJECTED
+	    puts("worker unavailable");
 		```
 	5. `validate_task`：栈溢出漏洞线程。
 		1. 若`declared_length`（由`set_length`函数设置）不大于`0x40`，将`phase_name`设置为`CHECKED`并暂停该线程`120~320ms`；
