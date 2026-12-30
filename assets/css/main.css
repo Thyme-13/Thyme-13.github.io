@@ -796,6 +796,7 @@ a.chip:hover {
   padding: 10px 13px;
   text-align: left;
   vertical-align: top;
+  overflow-wrap: anywhere;
 }
 .prose th {
   font-weight: 600;
@@ -2494,4 +2495,11 @@ html.theme-anim body *::after {
 }
 @media (max-width: 640px) {
   .mermaid-diagram { padding: 12px 8px; }
+}
+
+@media (max-width: 640px) {
+  .prose table { font-size: 0.88em; }
+  .prose th,
+  .prose td { padding: 8px 7px; }
+  .prose th { white-space: normal; }
 }
